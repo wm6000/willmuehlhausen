@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocation } from "react-router";
 
 import { Button, Icon, Link, NavigationLink, Row, Stack, VisuallyHidden } from "@/ui";
-import { NAV, SITE } from "@/data/site";
+import { EXTERNAL, NAV, SITE } from "@/data/site";
 import { NavDrawer } from "@/layout/NavDrawer";
 import { ThemeToggle } from "@/layout/ThemeToggle";
 
@@ -35,6 +35,9 @@ export function SiteHeader() {
             ))}
           </Row>
           <Row gap={2} className="header__actions">
+            <Link to={EXTERNAL.resume} variant="plain" external className="header__link">
+              Résumé
+            </Link>
             <ThemeToggle />
           </Row>
         </Row>

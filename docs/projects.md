@@ -47,7 +47,9 @@ those apart is what lets both stay simple.
 
 Two edits:
 
-1. An entry in `PROJECTS` in [src/data/projects.ts](../src/data/projects.ts).
+1. An entry in `PROJECTS` in [src/data/projects.ts](../src/data/projects.ts), including a
+   `cover` — a photo or screenshot, or a `plate` of real figures from the write-up if
+   there is no picture. The grids lead with it, so it is not optional.
 2. A line in `POSTS` in [src/components/projects/registry.ts](../src/components/projects/registry.ts),
    pointing at a `Post` component in `src/components/projects/<slug>/`.
 

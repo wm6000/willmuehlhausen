@@ -104,7 +104,7 @@ export function Samples() {
           ) : (
             <Row gap={2} wrap>
               {agreed.map((category) => (
-                <Badge key={category} tone="accent">
+                <Badge key={category} tone="main">
                   {categoryLabel(category)}
                 </Badge>
               ))}
@@ -119,7 +119,7 @@ export function Samples() {
             </Text>
             <Row gap={2} wrap>
               {missing.map((category) => (
-                <Badge key={category} tone="rest">
+                <Badge key={category} tone="alt">
                   {categoryLabel(category)}
                 </Badge>
               ))}
@@ -134,7 +134,7 @@ export function Samples() {
             </Text>
             <Row gap={2} wrap>
               {extra.map((category) => (
-                <Badge key={category} tone="busy">
+                <Badge key={category} tone="accent">
                   {categoryLabel(category)}
                 </Badge>
               ))}

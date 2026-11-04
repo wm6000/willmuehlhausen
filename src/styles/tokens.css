@@ -1,25 +1,43 @@
-/* Design tokens. Every colour, space, size and duration in the app resolves here. */
+/* Design tokens. Every colour, space, size and duration in the app resolves here.
+
+   The direction is editorial: a serif for anything that is a statement, a plain sans for
+   reading, a mono for labels and dates, thin rules instead of boxes, and one accent. The
+   site is a set of write-ups, so it is laid out like a printed one — the work carries the
+   colour, and the page stays out of its way. */
 
 :root {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* Self-hosted through @fontsource and imported in main.tsx, so a visitor makes no
+     request to a font CDN. The fallbacks are chosen for metrics, not looks: Georgia and
+     the system sans are close enough in width that the page doesn't jump when the real
+     faces arrive. */
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
-  --text-base: 0.9375rem;
-  --text-md: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 1.9375rem;
-  --text-3xl: 2.5rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.125rem;
+  --text-3xl: 2.75rem;
+  /* The masthead and the statement block. Fluid, because a serif this large has to step
+     down hard on a phone or a two-word title wraps into a column. */
+  --text-display: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  /* The statement block. A step under the masthead: it sits in the two-thirds content
+     column, and each line has to fit there whole or it stops reading as a list. */
+  --text-statement: clamp(1.875rem, 1.2rem + 2.4vw, 3.25rem);
 
-  --leading-tight: 1.15;
-  --leading-snug: 1.35;
-  --leading-normal: 1.6;
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.65;
 
   --weight-normal: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
+
+  --tracking-label: 0.08em;
 
   --space-0: 0;
   --space-1: 0.25rem;
@@ -29,123 +47,110 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
-  --space-8: 4rem;
-  --space-9: 6rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  /* Near-square. Rounded cards were most of what made the old site read as a template;
+     a printed page has no radius at all, and images get just enough to not look cut. */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
   --radius-full: 999px;
 
-  --width-content: 68rem;
-  --width-prose: 42rem;
-  --header-height: 3.75rem;
+  --width-content: 72rem;
+  --width-prose: 40rem;
+  --header-height: 4rem;
 
   --duration-fast: 120ms;
-  --duration-base: 200ms;
+  --duration-base: 220ms;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Light.
-     The page is white — a hair off it, cool rather than warm, so a card still lifts
-     (1.06:1) without the ground reading as tinted paper.
-
-     Colour arrives as highlights instead of as a wash. --accent is the ink: it carries
-     links and button fills, and it can't get brighter without losing contrast on white,
-     since a lighter teal on white is a *lower* ratio. --highlight is the opposite job —
-     decoration only, never text on it, so it's free to be as vivid as it likes. It marks
-     section labels, washes the hero and picks out a card on hover. */
-  --bg: #f7f9fb;
+  /* Light: warm paper and ink.
+     The ground is a hair off white and warm, so photographs — which are mostly snow and
+     plywood here — sit on it without a cold cast. Rules do the work boxes used to do:
+     --border is the hairline between rows, light enough to organise without boxing. */
+  --bg: #fbfaf7;
   --surface: #ffffff;
-  --surface-muted: #eff3f7;
+  --surface-muted: #f2f0ea;
   --surface-raised: #ffffff;
-  --border: #dde5ec;
-  --border-strong: #b8c5d1;
-  --fg: #0d151c;
-  --fg-muted: #4f5e6c;
-  /* 4.60:1 on a muted panel. The old #84909c was 2.95:1 there and failed AA outright. */
-  --fg-subtle: #636f7b;
-  --accent: #0b6e91;
-  --accent-hover: #085a78;
+  --border: #e0ddd5;
+  --border-strong: #b8b4a9;
+  --fg: #161513;
+  --fg-muted: #4a4843;
+  --fg-subtle: #6a6862;
+  /* The one colour. Vermilion, for links, chevrons and the active nav item — the marks
+     that say "this goes somewhere". It carries text: 5.7:1 on the paper and 5.2:1 on a
+     muted panel. */
+  --accent: #b23a1e;
+  --accent-hover: #8f2c13;
   --accent-fg: #ffffff;
-  --accent-soft: #dceef8;
-  --focus: #0b6e91;
+  --accent-soft: #f6e4dd;
+  --focus: #b23a1e;
 
-  --highlight: #12a7d6;
-  --hero-bg: linear-gradient(168deg, #e8f4fb 0%, var(--bg) 100%);
+  --highlight: #b23a1e;
 
-  /* Buttons carry their own colour, so the thing you press is never the same colour as
-     the thing you read.
-
-     Lavender is pale, which costs two things a solid button normally gets free. A white
-     label is impossible on it — 1.85:1 — so the label is a deep purple instead, at
-     8.38:1. And the fill is only 1.72:1 against the page, well under the 3:1 a control
-     needs to have a visible boundary, so the edge is drawn rather than implied. Both are
-     forced by the colour, not decoration on top of it.
-
-     Dark mode points these at its cyan, needs no edge, and is unchanged. */
-  --button-primary: #c9b7f2;
-  --button-primary-hover: #bba7ea;
-  --button-primary-fg: #2e1a4f;
-  --button-primary-edge: #7a58c0;
-  /* Separate from the edge because the two themes need opposite answers: on a pale page
-     the ring must be darker than the button, on a dark page lighter. */
-  --button-primary-ring: #7a58c0;
+  /* Buttons are ink on paper: the primary is a solid block of the text colour, the
+     secondary an outline. Neither competes with the accent, which belongs to links. */
+  --button-primary: #161513;
+  --button-primary-hover: #34322d;
+  --button-primary-fg: #fbfaf7;
+  --button-primary-edge: transparent;
+  --button-primary-ring: #b23a1e;
 
   --danger: #b3261e;
   --danger-soft: #fbe6e4;
 
   /* Two series that must stay apart for a reader who cannot separate them by hue.
-     --chart-alt is a warm amber against the cool accent, so the pair differs in
+     --chart-alt is a warm amber against the cool --chart-main, so the pair differs in
      temperature as well as in colour, and neither carries meaning on its own. */
+  --chart-main: #2f5d7c;
+  --chart-main-soft: #e0e9f0;
   --chart-alt: #a4610a;
   --chart-alt-soft: #fbeedd;
-  --chart-muted: #8595a3;
-  --chart-track: #e4ebf1;
+  --chart-muted: #8a877e;
+  --chart-track: #e7e4dc;
 
-  --shadow-sm: 0 1px 2px rgb(13 21 28 / 0.07), 0 1px 1px rgb(13 21 28 / 0.05);
-  --shadow-md: 0 4px 12px rgb(13 21 28 / 0.10), 0 1px 3px rgb(13 21 28 / 0.06);
-  --shadow-lg: 0 12px 32px rgb(13 21 28 / 0.16);
+  --shadow-sm: 0 1px 2px rgb(22 21 19 / 0.06);
+  --shadow-md: 0 4px 12px rgb(22 21 19 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(22 21 19 / 0.14);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0b0f13;
-    --surface: #11171d;
-    --surface-muted: #171f26;
-    --surface-raised: #1a232b;
-    --border: #232d36;
-    --border-strong: #35424e;
-    --fg: #e9eff4;
-    --fg-muted: #98a6b2;
-    --fg-subtle: #7e8b98;
-    --accent: #48bde3;
-    --accent-hover: #6bcdec;
-    --accent-fg: #06222c;
-    --accent-soft: #10303c;
-    --focus: #48bde3;
+    /* Dark: ink and paper swapped, not a new palette. Warm near-black rather than blue
+       black, so the two themes read as the same site. */
+    --bg: #131210;
+    --surface: #1b1a17;
+    --surface-muted: #201f1b;
+    --surface-raised: #24221e;
+    --border: #2e2c27;
+    --border-strong: #4a4740;
+    --fg: #edebe4;
+    --fg-muted: #b3b0a6;
+    --fg-subtle: #918e84;
+    --accent: #ee8a6a;
+    --accent-hover: #f5a88f;
+    --accent-fg: #1b0c06;
+    --accent-soft: #3a1d14;
+    --focus: #ee8a6a;
 
-    --highlight: #48bde3;
-    --hero-bg: none;
+    --highlight: #ee8a6a;
 
-    /* Dark keeps the cyan it always had. It is 8.85:1 against this ground, so it carries
-       its own boundary and needs no drawn edge; the ring is the fill colour, which is
-       what the global --focus gave it before buttons had tokens of their own. */
-    --button-primary: #48bde3;
-    --button-primary-hover: #6bcdec;
-    --button-primary-fg: #06222c;
+    --button-primary: #edebe4;
+    --button-primary-hover: #d6d3ca;
+    --button-primary-fg: #131210;
     --button-primary-edge: transparent;
-    --button-primary-ring: #48bde3;
+    --button-primary-ring: #ee8a6a;
 
     --danger: #f2837b;
     --danger-soft: #38191a;
 
-    /* Two series that must stay apart for a reader who cannot separate them by hue.
-       --chart-alt is a warm amber against the cool accent, so the pair differs in
-       temperature as well as in colour, and neither carries meaning on its own. */
+    --chart-main: #7fb0d0;
+  --chart-main-soft: #172a38;
     --chart-alt: #e2a44f;
     --chart-alt-soft: #3a2a12;
-    --chart-muted: #7e8b98;
-    --chart-track: #232d36;
+    --chart-muted: #8a877e;
+    --chart-track: #2e2c27;
 
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
     --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);
@@ -154,43 +159,38 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0b0f13;
-  --surface: #11171d;
-  --surface-muted: #171f26;
-  --surface-raised: #1a232b;
-  --border: #232d36;
-  --border-strong: #35424e;
-  --fg: #e9eff4;
-  --fg-muted: #98a6b2;
-  --fg-subtle: #7e8b98;
-  --accent: #48bde3;
-  --accent-hover: #6bcdec;
-  --accent-fg: #06222c;
-  --accent-soft: #10303c;
-  --focus: #48bde3;
+  --bg: #131210;
+  --surface: #1b1a17;
+  --surface-muted: #201f1b;
+  --surface-raised: #24221e;
+  --border: #2e2c27;
+  --border-strong: #4a4740;
+  --fg: #edebe4;
+  --fg-muted: #b3b0a6;
+  --fg-subtle: #918e84;
+  --accent: #ee8a6a;
+  --accent-hover: #f5a88f;
+  --accent-fg: #1b0c06;
+  --accent-soft: #3a1d14;
+  --focus: #ee8a6a;
 
-  --highlight: #48bde3;
-  --hero-bg: none;
+  --highlight: #ee8a6a;
 
-  /* Dark keeps the cyan it always had. It is 8.85:1 against this ground, so it carries
-     its own boundary and needs no drawn edge; the ring is the fill colour, which is
-     what the global --focus gave it before buttons had tokens of their own. */
-  --button-primary: #48bde3;
-  --button-primary-hover: #6bcdec;
-  --button-primary-fg: #06222c;
+  --button-primary: #edebe4;
+  --button-primary-hover: #d6d3ca;
+  --button-primary-fg: #131210;
   --button-primary-edge: transparent;
-  --button-primary-ring: #48bde3;
+  --button-primary-ring: #ee8a6a;
 
   --danger: #f2837b;
   --danger-soft: #38191a;
 
-  /* Two series that must stay apart for a reader who cannot separate them by hue.
-     --chart-alt is a warm amber against the cool accent, so the pair differs in
-     temperature as well as in colour, and neither carries meaning on its own. */
+  --chart-main: #7fb0d0;
+  --chart-main-soft: #172a38;
   --chart-alt: #e2a44f;
   --chart-alt-soft: #3a2a12;
-  --chart-muted: #7e8b98;
-  --chart-track: #232d36;
+  --chart-muted: #8a877e;
+  --chart-track: #2e2c27;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);

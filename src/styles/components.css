@@ -1,53 +1,134 @@
-/* Home hero */
-.hero {
-  padding-block: var(--space-9) var(--space-8);
-  /* Light mode washes this block; dark mode sets the token to none and keeps its flat
-     ground, which is the half that already worked. */
-  background: var(--hero-bg);
-  border-bottom: 1px solid var(--border);
+/* Editorial: the masthead, labelled rows and the statement.
+
+   The page is a column of rows, each opened by a hairline. Inside a row the label takes
+   the left third and the content the rest, so the labels line up down the page into a
+   table of contents. The 1fr / 2fr split leaves the content column close to a comfortable reading measure at full
+   width without a separate max-width. */
+.masthead { padding-bottom: var(--space-7); }
+
+.ed-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  padding-block: var(--space-6) var(--space-8);
+  border-top: 1px solid var(--border);
 }
-.hero__inner { width: 100%; max-width: var(--width-content); margin-inline: auto; padding-inline: var(--space-5); }
-.hero__body { max-width: 40rem; }
+/* The label is an h2 set as a quiet sans line, not a serif heading: it names the row,
+   and the row's content is what should draw the eye. */
+/* Wide: the label stays a row of its own and the content spans the full measure under
+   it. For the project grid, where pictures squeezed into two-thirds turn into thumbnails. */
+.ed-row--wide { grid-template-columns: minmax(0, 1fr); }
+.ed-row__label {
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: var(--weight-normal);
+  letter-spacing: 0;
+  color: var(--fg-muted);
+}
+.ed-prose { max-width: var(--width-prose); }
 
-@media (max-width: 640px) {
-  .hero { padding-block: var(--space-7) var(--space-6); }
-  .hero__inner { padding-inline: var(--space-4); }}
+.ed-row:last-child { padding-bottom: 0; }
+@media (max-width: 760px) {
+  .ed-row { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-5) var(--space-7); }
+}
 
-/* Card grid */
-.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
-@media (max-width: 900px) { .card-grid { grid-template-columns: 1fr; }}
+/* The statement sits in the content column, so its left edge lines up with every row's
+   text above and below it, and it is bounded by rules like a row without a label. */
+.ed-statement {
+  padding-block: var(--space-8);
+  padding-left: calc((100% - var(--space-5)) / 3 + var(--space-5));
+  border-top: 1px solid var(--border);
+}
+.ed-statement__line {
+  font-size: var(--text-statement);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: var(--weight-medium);
+}
+@media (max-width: 760px) { .ed-statement { padding-left: 0; padding-block: var(--space-7); } }
 
-/* Sample-data banner */
-.banner {
-  padding: var(--space-3) var(--space-4);
+/* Projects: the grid and its cards.
+   Two columns, so each cover is large enough to read as a picture rather than a thumbnail.
+   Covers are cropped to one ratio so the titles line up across a row whatever the photo's
+   shape — most of the camping photos are portrait and the screenshots are landscape. */
+.post-grid { list-style: none; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-8); }
+@media (max-width: 640px) { .post-grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-7); } }
+
+.post-card__cover,
+.post-card__cover .ui-figure__image { aspect-ratio: 4 / 3; }
+.post-card__cover .ui-figure__image { object-fit: cover; }
+.post-card__cover--top .ui-figure__image { object-position: top; }
+/* A plate is a cover set in type: the muted paper, a hairline frame like the images get,
+   and the lines at the bottom-left, where a caption on a printed plate would sit. */
+.post-card__plate {
+  padding: var(--space-5);
+  background: var(--surface-muted);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--verdict-rest);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border-radius: var(--radius-lg);
+}
+.post-card__plate-line {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.post-card__plate-line:last-child { color: var(--accent); }
+
+/* Projects: the tag filter, as words with an underline under the active one. */
+.filter { border-bottom: 1px solid var(--border); }
+.filter__item.ui-button {
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 0;
+  color: var(--fg-muted);
+  font-weight: var(--weight-normal);
+  box-shadow: inset 0 -2px 0 transparent;
+}
+.filter__item.ui-button:first-child { padding-left: 0; }
+.filter__item.ui-button:hover { background: transparent; color: var(--fg); }
+.filter__item.ui-button[aria-pressed="true"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* Status line at the top of a post: a vermilion rule down the left, no box. */
+.banner {
+  padding: var(--space-1) 0 var(--space-1) var(--space-4);
+  border-left: 2px solid var(--accent);
   align-items: baseline;
 }
 
-/* Projects: listing */
+/* Projects: lists inside posts */
 .post-list { list-style: none; }
 .timeline { list-style: none; }
-.timeline__when { font-variant-numeric: tabular-nums; }
+.timeline__when {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  font-variant-numeric: tabular-nums;
+}
 /* A version's photos, two up: most are portrait phone shots, and one per row would make
    each a screen tall. */
 .shot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 @media (max-width: 640px) { .shot-grid { grid-template-columns: 1fr; }}
-.post-card__kind { text-transform: uppercase; letter-spacing: 0.07em; }
 
 /* Projects: post */
-.post-header { max-width: var(--width-prose); }
-.post-section { scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+.post-header { padding-bottom: var(--space-6); border-bottom: 1px solid var(--border); }
+.post-header__back { font-size: var(--text-sm); }
+.post-header__facts > * + *::before { content: "\00B7"; margin-right: var(--space-4); color: var(--border-strong); }
+.post-header__title { font-size: clamp(var(--text-2xl), 1.4rem + 2.6vw, var(--text-3xl)); }
+.post-header__standfirst { line-height: var(--leading-snug); }
+.post-section { padding-top: var(--space-6); border-top: 1px solid var(--border); scroll-margin-top: calc(var(--header-height) + var(--space-4)); }
+/* The facts block as a ruled table: label in mono over the value, cells separated by
+   hairlines, no filled panel. */
 .post-notes {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding: var(--space-5);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface-muted);
+  column-gap: var(--space-6);
+  row-gap: 0;
+  border-top: 1px solid var(--border-strong);
 }
-.post-notes__label { text-transform: uppercase; letter-spacing: 0.07em; }
+.post-notes > * { padding-block: var(--space-3); border-bottom: 1px solid var(--border); }
+.post-notes__label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
 @media (max-width: 640px) { .post-notes { grid-template-columns: 1fr; }}
 
 /* Projects: a post's own interactive feature */
@@ -55,7 +136,7 @@
   padding: var(--space-5);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: var(--surface-muted);
 }
 
 /* Whale blog: the three maps.

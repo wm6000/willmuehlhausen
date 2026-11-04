@@ -3,7 +3,8 @@ import { NavLink, Link as RouterLink } from "react-router";
 
 import { cx } from "@/ui/cx";
 
-export type LinkVariant = "default" | "quiet" | "plain";
+/** `chevron` is the call to action: ink text with an accent "›" after it. */
+export type LinkVariant = "default" | "quiet" | "plain" | "chevron";
 
 type CommonProps = {
   children: ReactNode;

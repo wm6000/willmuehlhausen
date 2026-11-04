@@ -8,6 +8,15 @@ import { createRoot } from "react-dom/client";
 // file is still the single place cascade order is decided.
 import "leaflet/dist/leaflet.css";
 
+// The three faces, self-hosted from @fontsource so a visitor makes no request to a font
+// CDN. Only the weights the tokens use: the serif is variable and carries its own optical
+// size axis, which is what lets one file serve both 4.5rem mastheads and 1.3rem headings.
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+
 import "@/styles/tokens.css";
 import "@/styles/reset.css";
 import "@/styles/base.css";

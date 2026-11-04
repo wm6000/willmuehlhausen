@@ -91,6 +91,9 @@ copy its kebab-case.
 - recadvisor.app keeps its own copy of this file. The two are expected to drift, and
   that is the point: neither site should have to win an argument to change a colour.
 - Primitive styles go in `ui.css`; everything built on them in `components.css`.
+- The look is editorial — serif headings, mono labels, hairline rules, one vermilion
+  accent. Read **Design direction** in [docs/spec.md](docs/spec.md) before adding a page
+  or a component, and build pages from `LabelledRow` rather than boxes.
 - Animate nothing without a `prefers-reduced-motion` escape.
 
 ## Honesty rules

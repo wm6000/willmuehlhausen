@@ -12,6 +12,8 @@ export type TextProps = {
   tone?: TextTone;
   weight?: TextWeight;
   mono?: boolean;
+  /** The heading face, for running text that is a statement rather than a paragraph. */
+  serif?: boolean;
   eyebrow?: boolean;
   prose?: boolean;
   balance?: boolean;
@@ -26,6 +28,7 @@ export function Text({
   tone = "default",
   weight = "normal",
   mono = false,
+  serif = false,
   eyebrow = false,
   prose = false,
   balance = false,
@@ -39,6 +42,7 @@ export function Text({
     tone !== "default" && `ui-text--${tone}`,
     weight !== "normal" && `ui-text--${weight}`,
     mono && "ui-text--mono",
+    serif && "ui-text--serif",
     eyebrow && "ui-text--eyebrow",
     prose && "ui-text--prose",
     balance && "ui-text--balance",

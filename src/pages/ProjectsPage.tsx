@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-import { Button, Heading, Row, Section, Stack, Text } from "@/ui";
+import { Button, Grid, Heading, Row, Section, Stack, Text } from "@/ui";
 import { PROJECTS, TAG_LABELS, type ProjectTag } from "@/data/projects";
 import { byNewest } from "@/lib/dates";
 import { PostCard } from "@/components/projects/PostCard";
@@ -8,6 +8,12 @@ import { PostCard } from "@/components/projects/PostCard";
 /** Only tags that something actually carries, so the filter can never come up empty. */
 const USED_TAGS = [...new Set(PROJECTS.flatMap((project) => project.tags))];
 
+/**
+ * The listing: the masthead, a line of text filters, and the grid with blurbs. The filters
+ * are set as words with an underline for the active one rather than as buttons, since a
+ * row of eight filled pills was the loudest thing on the old page and the least important.
+ * They are still buttons underneath, with aria-pressed, because that is what they do.
+ */
 export function ProjectsPage() {
   const [tag, setTag] = useState<ProjectTag | null>(null);
 
@@ -17,46 +23,48 @@ export function ProjectsPage() {
   }, [tag]);
 
   return (
-    <Stack>
-      <Section pad="lg" narrow>
-        <Stack gap={5}>
-          <Stack gap={3}>
-            <Heading level={1} size={2}>
-              Projects
-            </Heading>
-            <Text tone="muted" prose>
-              Written up like a blog rather than listed like a CV — data pipelines, machine
-              learning and platform work, each with whatever that particular project needs to
-              explain itself.
-            </Text>
-          </Stack>
-
-          <Row gap={2} wrap as="nav" ariaLabel="Filter projects by tag">
-            <Button variant={tag === null ? "primary" : "secondary"} onClick={() => setTag(null)}>
-              Everything
-            </Button>
-            {USED_TAGS.map((value) => (
-              <Button
-                key={value}
-                variant={tag === value ? "primary" : "secondary"}
-                onClick={() => setTag(value)}
-              >
-                {TAG_LABELS[value]}
-              </Button>
-            ))}
-          </Row>
+    <Section pad="lg">
+      <Stack gap={7}>
+        <Stack gap={4} className="masthead">
+          <Heading level={1} display>
+            Projects
+          </Heading>
+          <Text size="md" tone="muted" className="ed-prose">
+            Mechanical builds, software and data work, each written up as a build log with
+            whatever that particular project needs to explain itself.
+          </Text>
         </Stack>
-      </Section>
 
-      <Section pad="sm" narrow>
-        <Stack gap={5} as="ul" className="post-list">
+        <Row gap={1} wrap as="nav" ariaLabel="Filter projects by tag" className="filter">
+          <Button
+            variant="ghost"
+            ariaPressed={tag === null}
+            onClick={() => setTag(null)}
+            className="filter__item"
+          >
+            Everything
+          </Button>
+          {USED_TAGS.map((value) => (
+            <Button
+              key={value}
+              variant="ghost"
+              ariaPressed={tag === value}
+              onClick={() => setTag(value)}
+              className="filter__item"
+            >
+              {TAG_LABELS[value]}
+            </Button>
+          ))}
+        </Row>
+
+        <Grid as="ul" gap={7} className="post-grid">
           {shown.map((project) => (
             <Stack as="li" key={project.slug}>
-              <PostCard project={project} />
+              <PostCard project={project} level={2} blurb />
             </Stack>
           ))}
-        </Stack>
-      </Section>
-    </Stack>
+        </Grid>
+      </Stack>
+    </Section>
   );
 }

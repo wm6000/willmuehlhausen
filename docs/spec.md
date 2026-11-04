@@ -28,13 +28,36 @@ every visitor sees the same site, which is the whole site.
 
 | Route | Owes the visitor |
 |---|---|
-| `/` | What I do, and the newest three projects — the work itself, not doors to it |
+| `/` | What I do, every project as an image-led grid, how I work, and how to reach me |
 | `/projects` | The blog-style listing, filterable by tag — see [projects.md](projects.md) |
 | `/projects/:slug` | One post, free to carry its own custom features |
 | `*` | A real 404 that offers a way back |
 
 Every route is built. There is no `RoutePlaceholder` any more — it existed for unbuilt
 milestones, and there aren't any.
+
+## Design direction
+
+**Editorial.** The site is a set of write-ups, so it is laid out like a printed one. The
+reference was an editorial product-design portfolio: a quiet page that lets the work carry
+the colour.
+
+- **Three faces, three jobs.** Newsreader, a serif, for anything that is a statement —
+  every heading, the masthead, the standfirst under a post title. IBM Plex Sans for
+  reading. IBM Plex Mono for labels, kinds and dates, lettered like a drawing's title
+  block. That last one is the engineering half of the look.
+- **Rules, not boxes.** Pages are a column of rows opened by a hairline, each named in the
+  left third with its content in the right two-thirds (`LabelledRow`). Read down the left
+  edge and you have the page's contents. Cards have no border or fill; hover shows through
+  the content instead.
+- **One accent.** Vermilion, for links, chevrons and the current nav item — the marks that
+  mean "this goes somewhere". Charts use their own steel blue and amber, because a red bar
+  reads as a warning.
+- **Images lead.** Every project has a `cover`: a photo or screenshot when it has one, and
+  otherwise a *plate* — short lines set in type, each a real figure from the write-up. A
+  plate is the honesty rule applied to pictures: never a stock image standing in for work.
+- **Restraint is the point.** At most one `Statement` (the large serif lines) per page,
+  and no filled buttons where a "›" link will do.
 
 ## Rules that don't bend
 
@@ -68,7 +91,9 @@ dependency between them. Copy the file if a colour should match; the alternative
 release process standing between this site and a hex code.
 
 **No dependency without a reason that survives being said out loud.** React, React Router,
-TypeScript, Vite, and Leaflet. Leaflet left once already, when RecAdvisor's map went,
+TypeScript, Vite, Leaflet, and three `@fontsource` font packages. The fonts are the design
+direction rather than decoration on it, and self-hosting them from npm means a visitor
+makes no request to a font CDN and the build pins exactly which files ship. Leaflet left once already, when RecAdvisor's map went,
 rather than sit unused at a third of the bundle; it came back for the whale-blog maps,
 which are the post's argument rather than decoration on it. It is dynamically imported, so
 only that route pays the 43KB. Plain CSS on design tokens — no CSS framework, no component

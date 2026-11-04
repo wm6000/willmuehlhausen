@@ -1,5 +1,5 @@
-import { NavigationLink, Row, Stack, Text } from "@/ui";
-import { NAV } from "@/data/site";
+import { Link, NavigationLink, Row, Stack, Text } from "@/ui";
+import { EXTERNAL, NAV } from "@/data/site";
 import { ThemeToggle } from "@/layout/ThemeToggle";
 
 export type NavDrawerProps = {
@@ -15,6 +15,9 @@ export function NavDrawer({ id }: NavDrawerProps) {
             {item.label}
           </NavigationLink>
         ))}
+        <Link to={EXTERNAL.resume} variant="plain" external className="drawer__link">
+          Résumé
+        </Link>
         <Row justify="between" className="drawer__footer">
           <Text size="sm" tone="muted">
             Theme

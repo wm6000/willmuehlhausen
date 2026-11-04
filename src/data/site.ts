@@ -8,8 +8,13 @@
 
 export const SITE = {
   name: "Will Muehlhausen",
-  /** The home page's h1. Separate from `tagline`, which is printed under the name in the footer. */
-  headline: "Welcome to my website!",
+  /**
+   * The home page's h1, set in the display serif. It says what I am, the way a printed
+   * portfolio opens with a title rather than a greeting — "Welcome to my website!" spent
+   * the largest type on the site on nothing. Mechanical and software both, in that order,
+   * because the site gives them equal weight and the training came first.
+   */
+  headline: "Mechanical & software engineer",
   /** The identity line, under the name in the footer. */
   tagline: "Building solutions: mechanical, software and anything between.",
   location: "Greater Wenatchee Area",

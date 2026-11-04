@@ -1,85 +1,116 @@
-import { ButtonLink, Card, Grid, Heading, Icon, Row, Section, Stack, Text } from "@/ui";
+import { Grid, Heading, Link, Row, Section, Stack, Text } from "@/ui";
 import { EXTERNAL, SITE } from "@/data/site";
+import { PROJECTS } from "@/data/projects";
+import { byNewest } from "@/lib/dates";
+import { LabelledRow } from "@/components/editorial/LabelledRow";
+import { Statement } from "@/components/editorial/Statement";
+import { PostCard } from "@/components/projects/PostCard";
 
 /**
- * Three doors and a short introduction. The alternative — leading with the newest project
- * cards — puts the work first, which reads well for somebody who already wants to read a
- * write-up and badly for somebody deciding whether to.
+ * The home page as an edited sheet: one title, then rule-separated rows each named down
+ * the left edge — Introduction, Projects, Approach, Contact — with a single statement set
+ * large between them. A visitor deciding in ninety seconds can read the left column, look
+ * at the pictures, and stop.
  *
- * RecAdvisor points at its own write-up rather than at recadvisor.app. The app is
- * invite-only, so an outbound link from here would send almost everybody to a refusal; the
- * post carries the link along with the sentence explaining who can use it.
+ * Every project is in the grid, newest first. There are four, which fills two rows of two;
+ * when there are more than six this should cut to the newest few and lean on the listing.
+ *
+ * The copy may only say what the posts already show. RecAdvisor is described as deployed
+ * and invite-only, and links to its write-up rather than to the app, because an outbound
+ * link from here would send almost everybody to a refusal.
  */
-const CARDS = [
-  {
-    to: "/projects",
-    title: "Projects",
-    body: "Write-ups of what I've built, with the architecture and what each one taught me.",
-  },
-  {
-    to: "/projects/recadvisor",
-    title: "RecAdvisor",
-    body: "A training advisor that reads your activity history and your calendar, and makes one call on the day. In private testing.",
-  },
-  {
-    to: EXTERNAL.resume,
-    external: true,
-    title: "Résumé",
-    body: "The short version, as a PDF.",
-  },
+const WORK = [...PROJECTS].sort(byNewest);
+
+const STATEMENT = ["Mechanical by training.", "Software by habit.", "Building anything between."];
+
+const CONTACT = [
+  { to: EXTERNAL.email, label: "Email" },
+  { to: EXTERNAL.linkedin, label: "LinkedIn" },
+  { to: EXTERNAL.github, label: "GitHub" },
+  { to: EXTERNAL.resume, label: "Résumé (PDF)" },
 ];
 
 export function HomePage() {
   return (
-    <Stack>
-      <Stack className="hero">
-        <Stack className="hero__inner">
-          <Stack gap={5} className="hero__body">
-            <Stack gap={4}>
-              <Heading level={1}>{SITE.headline}</Heading>
-              <Text size="md" tone="muted" balance>
-                I&rsquo;m an engineer — mechanical by training, software by habit. This is where
-                I write up the things I&rsquo;ve built: machine learning models, data
-                pipelines, factory systems, and the occasional map. Have a look around.
-              </Text>
-            </Stack>
-            <Row gap={3} wrap>
-              <ButtonLink to="/projects" variant="primary" size="lg">
-                See my projects
-                <Icon name="arrowRight" size={16} />
-              </ButtonLink>
-              <ButtonLink to="/projects/recadvisor" variant="secondary" size="lg">
-                Read about RecAdvisor
-              </ButtonLink>
-            </Row>
-          </Stack>
-        </Stack>
-      </Stack>
-
-      <Section pad="md" labelledBy="explore-heading">
-        <Stack gap={5}>
-          <Heading level={2} size={3} id="explore-heading">
-            Start here
+    <Section pad="lg">
+      <Stack gap={0}>
+        <Stack gap={4} className="masthead">
+          <Text eyebrow>{SITE.location}</Text>
+          <Heading level={1} display>
+            {SITE.headline}
           </Heading>
-          <Grid gap={4} className="card-grid">
-            {CARDS.map((card) => (
-              <Card key={card.to} to={card.to} external={card.external ?? false}>
-                <Stack gap={3}>
-                  <Row justify="between" gap={3}>
-                    <Heading level={3} size={4}>
-                      {card.title}
-                    </Heading>
-                    <Icon name={card.external === true ? "external" : "arrowRight"} size={16} />
-                  </Row>
-                  <Text size="sm" tone="muted">
-                    {card.body}
-                  </Text>
-                </Stack>
-              </Card>
+        </Stack>
+
+        <LabelledRow label="Introduction" id="introduction">
+          <Stack gap={4} className="ed-prose">
+            <Text size="md">
+              I&rsquo;m an engineer, mechanical by training and software by habit, and I work
+              on both sides of that line.
+            </Text>
+            <Text tone="muted">
+              On the mechanical side, that is designing and building things like the
+              sleeping platforms I have taken through four versions since 2020, the latest
+              modelled in Onshape with 3D-printed parts. On the software side, it is
+              RecAdvisor, a training advisor with its own backend, deployed and invite-only,
+              and machine-learning work like a disaster-message classifier that runs in your
+              browser.
+            </Text>
+          </Stack>
+          <Row gap={5} wrap>
+            <Link to="/projects" variant="chevron">
+              See the projects
+            </Link>
+            <Link to={EXTERNAL.resume} variant="chevron" external>
+              Résumé
+            </Link>
+          </Row>
+        </LabelledRow>
+
+        <LabelledRow label="Projects" id="projects" wide>
+          <Grid as="ul" gap={7} className="post-grid">
+            {WORK.map((project) => (
+              <Stack as="li" key={project.slug}>
+                <PostCard project={project} />
+              </Stack>
             ))}
           </Grid>
-        </Stack>
-      </Section>
-    </Stack>
+          <Link to="/projects" variant="chevron">
+            All projects, with filters
+          </Link>
+        </LabelledRow>
+
+        <Statement lines={STATEMENT} />
+
+        <LabelledRow label="Approach" id="approach">
+          <Stack gap={4} className="ed-prose">
+            <Text tone="muted">
+              Each project is written up as a dated build log, with the dates taken from the
+              commit history or the photos rather than from memory, and the attempts that
+              went nowhere left in. Taking them out would make the path look a lot straighter
+              than it was.
+            </Text>
+            <Text tone="muted">
+              Where a page makes a claim about the code, the build checks it. The
+              disaster-response classifier on this site says it is the trained model, so
+              every deploy replays 200 recorded messages against it and fails if one
+              prediction disagrees.
+            </Text>
+          </Stack>
+        </LabelledRow>
+
+        <LabelledRow label="Contact" id="contact">
+          <Text tone="muted" className="ed-prose">
+            Email is the quickest way to reach me.
+          </Text>
+          <Row gap={5} wrap>
+            {CONTACT.map((item) => (
+              <Link key={item.label} to={item.to} variant="chevron" external>
+                {item.label}
+              </Link>
+            ))}
+          </Row>
+        </LabelledRow>
+      </Stack>
+    </Section>
   );
 }
