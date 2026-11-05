@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 
 import { Button, Grid, Heading, Row, Section, Stack, Text } from "@/ui";
-import { PROJECTS, TAG_LABELS, type ProjectTag } from "@/data/projects";
+import { TAG_LABELS, VISIBLE_PROJECTS, type ProjectTag } from "@/data/projects";
 import { byNewest } from "@/lib/dates";
 import { PostCard } from "@/components/projects/PostCard";
 
 /** Only tags that something actually carries, so the filter can never come up empty. */
-const USED_TAGS = [...new Set(PROJECTS.flatMap((project) => project.tags))];
+const USED_TAGS = [...new Set(VISIBLE_PROJECTS.flatMap((project) => project.tags))];
 
 /**
  * The listing: the masthead, a line of text filters, and the grid with blurbs. The filters
@@ -18,7 +18,8 @@ export function ProjectsPage() {
   const [tag, setTag] = useState<ProjectTag | null>(null);
 
   const shown = useMemo(() => {
-    const filtered = tag === null ? PROJECTS : PROJECTS.filter((project) => project.tags.includes(tag));
+    const filtered =
+      tag === null ? VISIBLE_PROJECTS : VISIBLE_PROJECTS.filter((project) => project.tags.includes(tag));
     return [...filtered].sort(byNewest);
   }, [tag]);
 
@@ -30,8 +31,8 @@ export function ProjectsPage() {
             Projects
           </Heading>
           <Text size="md" tone="muted" className="ed-prose">
-            Mechanical builds, software and data work, each written up as a build log with
-            whatever that particular project needs to explain itself.
+            The things I build on my own time: mechanical builds, software and data work,
+            each written up as a build log. My professional work is under Work.
           </Text>
         </Stack>
 

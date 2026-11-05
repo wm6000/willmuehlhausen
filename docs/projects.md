@@ -56,6 +56,13 @@ Two edits:
 An index entry with no registered post renders as a 404 rather than an empty page — a
 half-added project should read as missing, not as broken.
 
+A post that is written but not ready — photos or my part of the story still missing —
+carries `draft: true`. It shows in the dev server, marked "Draft" on its card, and is in no
+listing and a 404 in production. Take the flag off when it is done; nothing else changes.
+
+Professional work is not a project: it lives in `src/data/work.ts` and the `/work` pages,
+under a stricter rule, because it is proprietary.
+
 ## Writing the custom feature
 
 The feature is an ordinary component in the project's own folder. Two constraints:

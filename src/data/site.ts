@@ -9,12 +9,12 @@
 export const SITE = {
   name: "Will Muehlhausen",
   /**
-   * The home page's h1, set in the display serif. It says what I am, the way a printed
+   * The home page's h1, set in the display serif. It says what I do, the way a printed
    * portfolio opens with a title rather than a greeting — "Welcome to my website!" spent
-   * the largest type on the site on nothing. Mechanical and software both, in that order,
-   * because the site gives them equal weight and the training came first.
+   * the largest type on the site on nothing. Deliberately not a job title: "mechanical &
+   * software engineer" read as a box, and the work is whatever sits across the two.
    */
-  headline: "Mechanical & software engineer",
+  headline: "Mechanical, software, and anything between",
   /** The identity line, under the name in the footer. */
   tagline: "Building solutions: mechanical, software and anything between.",
   location: "Greater Wenatchee Area",
@@ -24,10 +24,16 @@ export const SITE = {
 
 export type NavItem = { to: string; label: string; end?: boolean };
 
-/** The top-level nav. Two routes is the whole site now. */
+/**
+ * The top-level nav. Work and Projects are separate on purpose: what I did for an employer
+ * and what I build on my own are read for different reasons, and a single list made the
+ * reader do the sorting.
+ */
 export const NAV: readonly NavItem[] = [
   { to: "/", label: "Home", end: true },
+  { to: "/work", label: "Work" },
   { to: "/projects", label: "Projects" },
+  { to: "/about", label: "About" },
 ];
 
 export const EXTERNAL = {

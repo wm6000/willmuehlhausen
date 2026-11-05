@@ -72,6 +72,21 @@
   color: var(--fg);
 }
 .post-card__plate-line:last-child { color: var(--accent); }
+/* Work cases are all plates — the work can't be photographed — and a plate needs room for
+   three lines, not a picture's proportions. Half height, so a page of them reads as a list
+   of facts rather than a wall of empty paper. */
+.work-card .post-card__cover { aspect-ratio: 2 / 1; }
+@media (max-width: 640px) { .work-card .post-card__cover { aspect-ratio: 3 / 2; } }
+
+/* About: the career path as a ruled list, the years in a narrow mono column. */
+.career { list-style: none; border-top: 1px solid var(--border-strong); }
+.career__row {
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+@media (max-width: 480px) { .career__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } }
 
 /* Projects: the tag filter, as words with an underline under the active one. */
 .filter { border-bottom: 1px solid var(--border); }

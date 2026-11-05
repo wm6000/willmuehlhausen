@@ -1,6 +1,7 @@
-import { Card, Figure, Heading, Stack, Text } from "@/ui";
+import { Card, Heading, Stack, Text } from "@/ui";
 import type { Project } from "@/data/projects";
 import { yearOf } from "@/lib/dates";
+import { Cover } from "@/components/editorial/Cover";
 
 export type PostCardProps = {
   project: Project;
@@ -17,32 +18,18 @@ export type PostCardProps = {
  * anyone who stops.
  *
  * The year rather than a full date: in a grid the question is "how recent", and the post
- * itself carries the day.
+ * itself carries the day. A draft — only ever seen in the dev server — says so in the
+ * same line, so a review pass can't mistake it for finished.
  */
 export function PostCard({ project, blurb = false, level = 3 }: PostCardProps) {
-  const { cover } = project;
-
   return (
     <Card to={`/projects/${project.slug}`} className="post-card">
       <Stack gap={4}>
-        {cover.kind === "image" ? (
-          <Figure
-            src={cover.src}
-            alt={cover.alt}
-            className={cover.focus === "top" ? "post-card__cover post-card__cover--top" : "post-card__cover"}
-          />
-        ) : (
-          <Stack justify="end" gap={1} className="post-card__cover post-card__plate">
-            {cover.lines.map((line) => (
-              <Text key={line} serif className="post-card__plate-line">
-                {line}
-              </Text>
-            ))}
-          </Stack>
-        )}
+        <Cover cover={project.cover} />
 
         <Stack gap={2}>
           <Text eyebrow>
+            {project.draft === true ? "Draft · " : ""}
             {project.kind} &middot; {yearOf(project.date)}
           </Text>
           <Heading level={level} size={4}>

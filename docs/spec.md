@@ -28,9 +28,12 @@ every visitor sees the same site, which is the whole site.
 
 | Route | Owes the visitor |
 |---|---|
-| `/` | What I do, every project as an image-led grid, how I work, and how to reach me |
-| `/projects` | The blog-style listing, filterable by tag — see [projects.md](projects.md) |
+| `/` | What I do, selected work, every project as an image-led grid, how I work, and how to reach me |
+| `/work` | Professional work: seven years at Boeing, by role, with its case studies — see `src/data/work.ts` |
+| `/work/:slug` | One case study's write-up — only for a case with its before and after; otherwise a 404 |
+| `/projects` | My own projects, filterable by tag — see [projects.md](projects.md) |
 | `/projects/:slug` | One post, free to carry its own custom features |
+| `/about` | Background, career path, skills, and life outside work |
 | `*` | A real 404 that offers a way back |
 
 Every route is built. There is no `RoutePlaceholder` any more — it existed for unbuilt
