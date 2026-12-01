@@ -15,6 +15,8 @@ export type ButtonProps = {
   ariaLabel?: string;
   ariaExpanded?: boolean;
   ariaControls?: string;
+  /** For a toggle, such as a filter that is either applied or not. */
+  ariaPressed?: boolean;
   className?: string;
 };
 
@@ -29,6 +31,7 @@ export function Button({
   ariaLabel,
   ariaExpanded,
   ariaControls,
+  ariaPressed,
   className,
 }: ButtonProps) {
   return (
@@ -39,6 +42,7 @@ export function Button({
       aria-label={ariaLabel}
       aria-expanded={ariaExpanded}
       aria-controls={ariaControls}
+      aria-pressed={ariaPressed}
       onClick={onClick}
     >
       {children}

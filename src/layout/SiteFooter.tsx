@@ -1,71 +1,58 @@
-import { Grid, Link, Row, Stack, Text } from "@/ui";
-import { COLOPHON, EXTERNAL, NAV, SITE } from "@/data/site";
-
-/** Every route there is. The footer used to carry /profile, which has left with the advisor. */
-const SITE_LINKS = NAV;
+import { Link, Row, Stack, Text } from "@/ui";
+import { COLOPHON, EXTERNAL, SITE } from "@/data/site";
 
 /**
  * `external` on the résumé too: it is a file in public/, not a route, so router
  * navigation would try to match it and land on the not-found page.
+ *
+ * One line rather than three columns. The site has two routes, both in the header, so a
+ * "Site" column only repeated it; what the footer owes a reader who reached the bottom is
+ * who this is and how to reach them.
  */
 const ELSEWHERE = [
-  { to: EXTERNAL.resume, label: "Résumé (PDF)" },
-  { to: EXTERNAL.github, label: "GitHub" },
   { to: EXTERNAL.linkedin, label: "LinkedIn" },
-  { to: EXTERNAL.email, label: "Email" },
-  { to: EXTERNAL.githubRepo, label: "Source for this site" },
+  { to: EXTERNAL.github, label: "GitHub" },
+  { to: EXTERNAL.resume, label: "Resume" },
+  { to: EXTERNAL.githubRepo, label: "Source" },
 ];
 
 export function SiteFooter() {
   return (
     <Stack as="footer" className="footer">
-      <Stack className="footer__inner">
-        <Grid gap={6} className="footer__columns">
-          <Stack gap={2}>
-            <Text weight="semibold">{SITE.name}</Text>
+      <Stack gap={6} className="footer__inner">
+        <Row gap={5} wrap justify="between" align="baseline">
+          <Stack gap={1}>
+            <Text serif size="lg">
+              {SITE.name}
+            </Text>
             <Text size="sm" tone="muted">
               {SITE.tagline}
             </Text>
-            <Text size="sm" tone="muted">
-              {SITE.location}
-            </Text>
           </Stack>
 
-          <Stack gap={3}>
-            <Text eyebrow>Site</Text>
-            <Stack gap={2} as="ul">
-              {SITE_LINKS.map((item) => (
-                <Stack as="li" key={item.to}>
-                  <Link to={item.to} variant="quiet">
-                    {item.label}
-                  </Link>
-                </Stack>
-              ))}
+          <Row gap={5} wrap as="ul" className="footer__links">
+            {/* The address itself, as text to copy, ahead of the links. */}
+            <Stack as="li">
+              <Text size="sm">{EXTERNAL.email}</Text>
             </Stack>
-          </Stack>
+            {ELSEWHERE.map((item) => (
+              <Stack as="li" key={item.label}>
+                <Link to={item.to} variant="quiet" external>
+                  {item.label}
+                </Link>
+              </Stack>
+            ))}
+          </Row>
+        </Row>
 
-          <Stack gap={3}>
-            <Text eyebrow>Elsewhere</Text>
-            <Stack gap={2} as="ul">
-              {ELSEWHERE.map((item) => (
-                <Stack as="li" key={item.to}>
-                  <Link to={item.to} variant="quiet" external>
-                    {item.label}
-                  </Link>
-                </Stack>
-              ))}
-            </Stack>
-          </Stack>
-        </Grid>
-
-        <Row wrap className="footer__bottom">
-          <Text inline size="xs" tone="subtle">
+        <Row gap={3} wrap className="footer__bottom">
+          <Text inline eyebrow>
             {`© ${new Date().getFullYear()} ${SITE.name}`}
           </Text>
-          <Text inline size="xs" tone="subtle" className="footer__sep">
-            &middot;
+          <Text inline eyebrow>
+            {SITE.location}
           </Text>
-          <Text inline size="xs" tone="subtle">
+          <Text inline eyebrow>
             {COLOPHON}
           </Text>
         </Row>

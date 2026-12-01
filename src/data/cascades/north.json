@@ -1,0 +1,37 @@
+{
+ "peaks": [
+  {
+   "label": "Eldorado Peak",
+   "x": 41.25,
+   "y": 54.487,
+   "feet": 8440
+  },
+  {
+   "label": "Ruby Mountain",
+   "x": 42.661,
+   "y": 48.074,
+   "feet": 7060
+  },
+  {
+   "label": "Slate Peak",
+   "x": 48.426,
+   "y": 44.909,
+   "feet": 7220
+  },
+  {
+   "label": "Silver Star Mountain",
+   "x": 50.631,
+   "y": 51.95,
+   "feet": 8430
+  }
+ ],
+ "image": {
+  "src": "/cascades/north.webp",
+  "width": 3200,
+  "height": 1600
+ },
+ "focus": [
+  50,
+  50
+ ]
+}

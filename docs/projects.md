@@ -37,6 +37,9 @@ src/components/projects/
         Post.tsx                      prose, a build log of four versions
         VersionList.tsx               renders them, reusing the timeline styles
         versions.ts                   the versions and their photos — the append point
+    ski-design/
+        Post.tsx                      a dated log of the CAD tools tried, and the
+                                      Low Tide 92; drawings come from code/ski
 ```
 
 The index is uniform because the listing needs to reason about every project at once.
@@ -47,12 +50,21 @@ those apart is what lets both stay simple.
 
 Two edits:
 
-1. An entry in `PROJECTS` in [src/data/projects.ts](../src/data/projects.ts).
+1. An entry in `PROJECTS` in [src/data/projects.ts](../src/data/projects.ts), including a
+   `cover` — a photo or screenshot, or a `plate` of real figures from the write-up if
+   there is no picture. The grids lead with it, so it is not optional.
 2. A line in `POSTS` in [src/components/projects/registry.ts](../src/components/projects/registry.ts),
    pointing at a `Post` component in `src/components/projects/<slug>/`.
 
 An index entry with no registered post renders as a 404 rather than an empty page — a
 half-added project should read as missing, not as broken.
+
+A post that is written but not ready — photos or my part of the story still missing —
+carries `draft: true`. It shows in the dev server, marked "Draft" on its card, and is in no
+listing and a 404 in production. Take the flag off when it is done; nothing else changes.
+
+Professional work is not a project: it lives in `src/data/work.ts` and the `/work` pages,
+under a stricter rule, because it is proprietary.
 
 ## Writing the custom feature
 

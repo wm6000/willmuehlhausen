@@ -1,0 +1,31 @@
+{
+ "peaks": [
+  {
+   "label": "Three Fingers",
+   "x": 43.874,
+   "y": 49.434,
+   "feet": 6460
+  },
+  {
+   "label": "Mount Pugh",
+   "x": 51.867,
+   "y": 49.161,
+   "feet": 6610
+  },
+  {
+   "label": "Glacier Peak",
+   "x": 58.75,
+   "y": 48.777,
+   "feet": 10340
+  }
+ ],
+ "image": {
+  "src": "/cascades/loop.webp",
+  "width": 3200,
+  "height": 1600
+ },
+ "focus": [
+  50,
+  50
+ ]
+}

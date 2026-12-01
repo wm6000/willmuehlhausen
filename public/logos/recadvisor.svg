@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- RecAdvisor: the nine sport tiles folded 3x3, on a whole-pixel grid (4px tiles, 2px gaps)
+       so every edge is crisp at 16, 32 and 48 px. Deeper than BrandMark's pastels (each sport hue
+       mixed 55% into its soft tone, not 36%), because the pastels wash out at tab size. -->
+  <rect x="0" y="0" width="4" height="4" rx="1" fill="#8acb96"/>
+  <rect x="6" y="0" width="4" height="4" rx="1" fill="#ff9e80"/>
+  <rect x="12" y="0" width="4" height="4" rx="1" fill="#7fb6f4"/>
+  <rect x="0" y="6" width="4" height="4" rx="1" fill="#87c7c6"/>
+  <rect x="6" y="6" width="4" height="4" rx="1" fill="#ed8c94"/>
+  <rect x="12" y="6" width="4" height="4" rx="1" fill="#ba9cee"/>
+  <rect x="0" y="12" width="4" height="4" rx="1" fill="#a1abb3"/>
+  <rect x="6" y="12" width="4" height="4" rx="1" fill="#e2c586"/>
+  <rect x="12" y="12" width="4" height="4" rx="1" fill="#e48fbf"/>
+</svg>

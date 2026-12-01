@@ -1,0 +1,31 @@
+{
+ "peaks": [
+  {
+   "label": "Dragontail Peak",
+   "x": 53.155,
+   "y": 68.379,
+   "feet": 8620
+  },
+  {
+   "label": "Rock Mountain",
+   "x": 48.075,
+   "y": 45.555,
+   "feet": 6770
+  },
+  {
+   "label": "Buck Mountain",
+   "x": 48.428,
+   "y": 30.818,
+   "feet": 8300
+  }
+ ],
+ "image": {
+  "src": "/cascades/leavenworth.webp",
+  "width": 3200,
+  "height": 1600
+ },
+ "focus": [
+  50,
+  50
+ ]
+}

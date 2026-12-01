@@ -101,13 +101,13 @@ export function Metrics() {
 
       <Row gap={4} wrap>
         <Row gap={2}>
-          <Badge tone="accent">AdaBoost</Badge>
+          <Badge tone="main">AdaBoost</Badge>
           <Text inline size="xs" tone="subtle">
             {`micro avg ${averages.adaboost["micro"]?.[metric].toFixed(2) ?? "—"}`}
           </Text>
         </Row>
         <Row gap={2}>
-          <Badge tone="rest">LLM</Badge>
+          <Badge tone="alt">LLM</Badge>
           <Text inline size="xs" tone="subtle">
             {`micro avg ${averages.llm["micro"]?.[metric].toFixed(2) ?? "—"}`}
           </Text>

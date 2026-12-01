@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Two skis, crossed: the ski design project's mark. Each is a long, narrow body with a
+       rocker curl at the tip and a binding plate at its middle. -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M7.5 27.5 L23.2 6.8 Q24.6 4.9 26.4 5.6" stroke="#22617d" stroke-width="3"/>
+    <path d="M24.5 27.5 L8.8 6.8 Q7.4 4.9 5.6 5.6" stroke="#3f7d55" stroke-width="3"/>
+  </g>
+  <g fill="#17251f">
+    <rect x="12.2" y="17.2" width="4.4" height="2.4" rx="0.8" transform="rotate(-53 14.4 18.4)"/>
+    <rect x="15.4" y="17.2" width="4.4" height="2.4" rx="0.8" transform="rotate(53 17.6 18.4)"/>
+  </g>
+</svg>

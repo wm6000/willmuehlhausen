@@ -7,12 +7,14 @@ export type HeadingProps = {
   /** Semantic level. Visual size follows unless `size` overrides it. */
   level: 1 | 2 | 3 | 4;
   size?: 1 | 2 | 3 | 4;
+  /** The masthead size: a fluid serif well above level 1, for a page's one title. */
+  display?: boolean;
   id?: string;
   className?: string;
 };
 
-export function Heading({ children, level, size, id, className }: HeadingProps) {
-  const classes = cx("ui-heading", `ui-heading--${size ?? level}`, className);
+export function Heading({ children, level, size, display = false, id, className }: HeadingProps) {
+  const classes = cx("ui-heading", display ? "ui-heading--display" : `ui-heading--${size ?? level}`, className);
 
   switch (level) {
     case 1:
