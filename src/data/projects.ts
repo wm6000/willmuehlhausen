@@ -49,6 +49,17 @@ export const TAG_LABELS: Record<ProjectTag, string> = {
 
 export const PROJECTS: readonly Project[] = [
   {
+    slug: "recadvisor-2",
+    title: "RecAdvisor Blog 2",
+    // The day dev became production at recadvisor.app, from the backend's history.
+    date: "2026-11-03",
+    updated: "2026-11-24",
+    blurb:
+      "RecAdvisor after the dev release: production at recadvisor.app, a security review, strength workouts, and plans sized from measured fitness.",
+    tags: ["platform", "llm", "pipelines"],
+    kind: "Product",
+  },
+  {
     slug: "recadvisor",
     title: "RecAdvisor Blog 1",
     date: "2026-09-16",
