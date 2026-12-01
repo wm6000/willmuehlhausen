@@ -7,6 +7,8 @@ import { createRoot } from "react-dom/client";
 // the one stylesheet not written here; rule 2 governs where our CSS lives, and this
 // file is still the single place cascade order is decided.
 import "leaflet/dist/leaflet.css";
+// MapLibre's, for the 3D map prototype: same reason, same place.
+import "maplibre-gl/dist/maplibre-gl.css";
 
 // The three faces, self-hosted from @fontsource so a visitor makes no request to a font
 // CDN. Only the weights the tokens use: the serif is variable and carries its own optical

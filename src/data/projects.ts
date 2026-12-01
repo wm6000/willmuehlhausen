@@ -39,6 +39,15 @@ export type Project = {
    * `isVisible`.
    */
   draft?: true | undefined;
+  /**
+   * The project's own live site, where it has one. The home page's map and featured cards
+   * link here rather than to the write-up: the thing itself is better evidence than a post
+   * about it. `note` sits next to the link wherever it is clicked — for an invite-only app
+   * it has to, or the link is a refusal nobody was warned about.
+   */
+  site?: { url: string; note?: string | undefined } | undefined;
+  /** A square mark for the project, where it has one: what its pin on the home page shows. */
+  logo?: string | undefined;
 };
 
 /**
@@ -81,6 +90,9 @@ export const PROJECTS: readonly Project[] = [
       "I've built myself a training and recreation advisor. This is how that has gone, up to its first dev release.",
     tags: ["platform", "llm", "pipelines"],
     kind: "Product",
+    site: { url: "https://recadvisor.app", note: "invite-only" },
+    // RecAdvisor's own favicon, copied from the recadvisor repo.
+    logo: "/logos/recadvisor.svg",
     cover: {
       kind: "image",
       src: "/recadvisor/page.webp",
@@ -141,9 +153,28 @@ export const PROJECTS: readonly Project[] = [
       "An open wildfire-detection network: low-power sensor nodes on a LoRa mesh, gateways that carry their readings over the internet or cellular, and a backend that stores them, maps them and evaluates alert rules. A partnership with the friend who started it.",
     tags: ["platform", "pipelines"],
     kind: "Hardware + software",
+    site: { url: "https://meshfiredetection.org" },
+    // The network's own favicon, as meshfiredetection.org serves it.
+    logo: "/logos/mesh-fire-detection.svg",
     cover: {
       kind: "plate",
       lines: ["LoRa sensor mesh", "Cellular gateways", "Alerts on the backend"],
+    },
+    draft: true,
+  },
+  {
+    slug: "ski-design",
+    title: "Designing a Ski with an LLM",
+    date: "2026-09-30",
+    updated: "2026-11-19",
+    blurb:
+      "Can one person design a physical product end to end, from first sketch to factory files, with an LLM doing much of the work, and which software makes that possible? The test case is a ski: the Low Tide 92.",
+    tags: ["mechanical", "llm"],
+    kind: "Design tool",
+    logo: "/logos/ski-design.svg",
+    cover: {
+      kind: "plate",
+      lines: ["Low Tide 92, 181 cm", "124 / 92 / 120 mm", "Four CAD tools tried"],
     },
     draft: true,
   },

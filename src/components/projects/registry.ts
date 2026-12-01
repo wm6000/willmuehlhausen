@@ -6,6 +6,7 @@ import { Post as FpvDronePost } from "@/components/projects/fpv-drone/Post";
 import { Post as MeshFireDetectionPost } from "@/components/projects/mesh-fire-detection/Post";
 import { Post as RecAdvisorPost } from "@/components/projects/recadvisor/Post";
 import { Post as RooftopTentPost } from "@/components/projects/rooftop-tent/Post";
+import { Post as SkiDesignPost } from "@/components/projects/ski-design/Post";
 import { Post as TruckPlatformPost } from "@/components/projects/truck-platform/Post";
 import { Post as WhaleBlogPost } from "@/components/projects/whale-blog/Post";
 
@@ -23,6 +24,7 @@ export const POSTS: Record<string, ComponentType> = {
   "whale-blog": WhaleBlogPost,
   "car-camping-beds": CarCampingBedsPost,
   "mesh-fire-detection": MeshFireDetectionPost,
+  "ski-design": SkiDesignPost,
   "rooftop-tent": RooftopTentPost,
   "truck-platform": TruckPlatformPost,
   "fpv-drone": FpvDronePost,

@@ -37,6 +37,9 @@ src/components/projects/
         Post.tsx                      prose, a build log of four versions
         VersionList.tsx               renders them, reusing the timeline styles
         versions.ts                   the versions and their photos — the append point
+    ski-design/
+        Post.tsx                      a dated log of the CAD tools tried, and the
+                                      Low Tide 92; drawings come from code/ski
 ```
 
 The index is uniform because the listing needs to reason about every project at once.

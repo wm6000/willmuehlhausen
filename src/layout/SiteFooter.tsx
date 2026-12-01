@@ -10,10 +10,9 @@ import { COLOPHON, EXTERNAL, SITE } from "@/data/site";
  * who this is and how to reach them.
  */
 const ELSEWHERE = [
-  { to: EXTERNAL.email, label: "Email" },
   { to: EXTERNAL.linkedin, label: "LinkedIn" },
   { to: EXTERNAL.github, label: "GitHub" },
-  { to: EXTERNAL.resume, label: "Résumé" },
+  { to: EXTERNAL.resume, label: "Resume" },
   { to: EXTERNAL.githubRepo, label: "Source" },
 ];
 
@@ -32,6 +31,10 @@ export function SiteFooter() {
           </Stack>
 
           <Row gap={5} wrap as="ul" className="footer__links">
+            {/* The address itself, as text to copy, ahead of the links. */}
+            <Stack as="li">
+              <Text size="sm">{EXTERNAL.email}</Text>
+            </Stack>
             {ELSEWHERE.map((item) => (
               <Stack as="li" key={item.label}>
                 <Link to={item.to} variant="quiet" external>

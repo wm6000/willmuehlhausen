@@ -4,6 +4,7 @@ import { Button, Grid, Heading, Row, Section, Stack, Text } from "@/ui";
 import { TAG_LABELS, VISIBLE_PROJECTS, type ProjectTag } from "@/data/projects";
 import { byNewest } from "@/lib/dates";
 import { PostCard } from "@/components/projects/PostCard";
+import { ContourField } from "@/components/editorial/ContourField";
 
 /** Only tags that something actually carries, so the filter can never come up empty. */
 const USED_TAGS = [...new Set(VISIBLE_PROJECTS.flatMap((project) => project.tags))];
@@ -26,7 +27,7 @@ export function ProjectsPage() {
   return (
     <Section pad="lg">
       <Stack gap={7}>
-        <Stack gap={4} className="masthead">
+        <ContourField seed="projects" className="masthead">
           <Heading level={1} display>
             Projects
           </Heading>
@@ -34,7 +35,7 @@ export function ProjectsPage() {
             The things I build on my own time: mechanical builds, software and data work,
             each written up as a build log. My professional work is under Work.
           </Text>
-        </Stack>
+        </ContourField>
 
         <Row gap={1} wrap as="nav" ariaLabel="Filter projects by tag" className="filter">
           <Button

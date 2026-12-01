@@ -1,7 +1,9 @@
 import { Grid, Heading, Link, Row, Section, Stack, Text } from "@/ui";
 import { EXTERNAL, SITE } from "@/data/site";
+import { ABOUT_SUMMARY } from "@/data/info";
 import { LabelledRow } from "@/components/editorial/LabelledRow";
 import { PostNotes } from "@/components/projects/PostNotes";
+import { ContourField } from "@/components/editorial/ContourField";
 
 /**
  * The person behind the work: background, the career path in order, skills, and what I do
@@ -32,20 +34,17 @@ export function AboutPage() {
   return (
     <Section pad="lg">
       <Stack gap={0}>
-        <Stack gap={4} className="masthead">
+        <ContourField seed="about" className="masthead">
           <Text eyebrow>{SITE.location}</Text>
           <Heading level={1} display>
             About
           </Heading>
-        </Stack>
+        </ContourField>
 
         <LabelledRow label="Background" id="background">
           <Stack gap={4} className="ed-prose">
-            <Text size="md">
-              I trained as a mechanical engineer, spent seven years at Boeing going from
-              designing production tooling to writing the software that automates engineering
-              work, and build across both on my own projects.
-            </Text>
+            {/* Also the map's About me sheet (src/data/info.ts). */}
+            <Text size="md">{ABOUT_SUMMARY}</Text>
             <Text tone="muted">
               The thread through all of it is the same: I like finding the part of a process
               that is slow, manual or error-prone, and building the thing, physical or
@@ -96,9 +95,7 @@ export function AboutPage() {
 
         <LabelledRow label="Contact" id="contact">
           <Row gap={5} wrap>
-            <Link to={EXTERNAL.email} variant="chevron" external>
-              Email
-            </Link>
+            <Text>{EXTERNAL.email}</Text>
             <Link to={EXTERNAL.linkedin} variant="chevron" external>
               LinkedIn
             </Link>
@@ -106,7 +103,7 @@ export function AboutPage() {
               GitHub
             </Link>
             <Link to={EXTERNAL.resume} variant="chevron" external>
-              Résumé (PDF)
+              Resume (PDF)
             </Link>
           </Row>
         </LabelledRow>

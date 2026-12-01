@@ -1,0 +1,31 @@
+{
+ "peaks": [
+  {
+   "label": "Mount St. Helens",
+   "x": 42.622,
+   "y": 68.5,
+   "feet": 8030
+  },
+  {
+   "label": "Pinnacle Peak",
+   "x": 50.362,
+   "y": 41.888,
+   "feet": 6190
+  },
+  {
+   "label": "Mount Rainier",
+   "x": 49.206,
+   "y": 37.5,
+   "feet": 14290
+  }
+ ],
+ "image": {
+  "src": "/cascades/south.webp",
+  "width": 3200,
+  "height": 1600
+ },
+ "focus": [
+  50,
+  50
+ ]
+}

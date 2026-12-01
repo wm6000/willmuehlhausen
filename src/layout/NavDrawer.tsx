@@ -16,7 +16,7 @@ export function NavDrawer({ id }: NavDrawerProps) {
           </NavigationLink>
         ))}
         <Link to={EXTERNAL.resume} variant="plain" external className="drawer__link">
-          Résumé
+          Resume
         </Link>
         <Row justify="between" className="drawer__footer">
           <Text size="sm" tone="muted">

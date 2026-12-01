@@ -65,37 +65,37 @@
   --duration-base: 220ms;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Light: warm paper and ink.
-     The ground is a hair off white and warm, so photographs — which are mostly snow and
-     plywood here — sit on it without a cold cast. Rules do the work boxes used to do:
-     --border is the hairline between rows, light enough to organise without boxing. */
-  --bg: #fbfaf7;
+  /* Light: mist and spruce. A ground with a hint of green, ink that is a deep forest
+     green rather than black, and lake blue for the one accent: the colours of a
+     Cascades trail map rather than of a printed page. --border is the hairline between
+     rows, light enough to organise without boxing. */
+  --bg: #f3f5f0;
   --surface: #ffffff;
-  --surface-muted: #f2f0ea;
+  --surface-muted: #e8ede5;
   --surface-raised: #ffffff;
-  --border: #e0ddd5;
-  --border-strong: #b8b4a9;
-  --fg: #161513;
-  --fg-muted: #4a4843;
-  --fg-subtle: #6a6862;
-  /* The one colour. Vermilion, for links, chevrons and the active nav item — the marks
-     that say "this goes somewhere". It carries text: 5.7:1 on the paper and 5.2:1 on a
-     muted panel. */
-  --accent: #b23a1e;
-  --accent-hover: #8f2c13;
+  --border: #d3dcd2;
+  --border-strong: #a3b3a6;
+  --fg: #17251f;
+  --fg-muted: #3d4f46;
+  --fg-subtle: #5b6e64;
+  /* The one colour. Lake blue, for links, chevrons, pins and the active nav item — the
+     marks that say "this goes somewhere". It carries text on the ground and on a muted
+     panel at better than 5:1. The trail alone stays warm, in --map-trail. */
+  --accent: #22617d;
+  --accent-hover: #184a60;
   --accent-fg: #ffffff;
-  --accent-soft: #f6e4dd;
-  --focus: #b23a1e;
+  --accent-soft: #dbeaf0;
+  --focus: #22617d;
 
-  --highlight: #b23a1e;
+  --highlight: #22617d;
 
   /* Buttons are ink on paper: the primary is a solid block of the text colour, the
      secondary an outline. Neither competes with the accent, which belongs to links. */
-  --button-primary: #161513;
-  --button-primary-hover: #34322d;
-  --button-primary-fg: #fbfaf7;
+  --button-primary: #17251f;
+  --button-primary-hover: #2c3d35;
+  --button-primary-fg: #f3f5f0;
   --button-primary-edge: transparent;
-  --button-primary-ring: #b23a1e;
+  --button-primary-ring: #22617d;
 
   --danger: #b3261e;
   --danger-soft: #fbe6e4;
@@ -113,34 +113,48 @@
   --shadow-sm: 0 1px 2px rgb(22 21 19 / 0.06);
   --shadow-md: 0 4px 12px rgb(22 21 19 / 0.08);
   --shadow-lg: 0 12px 32px rgb(22 21 19 / 0.14);
+
+  /* The field map: the home page's hero is a contour map, so the map has its own paper,
+     a slightly deeper tone than the page so the sheet reads as a sheet. Contours are a
+     soft brown like a printed quad, with every fifth line darker (an index contour).
+     The pins reuse --accent; the trail has its own --map-trail. */
+  --map-ground: #edf1e8;
+  --map-contour: #c3cfbd;
+  --map-contour-index: #93a58d;
+  --map-profile: #dbe4d5;
+  --map-water: #bcd8e4;
+  --map-water-edge: #7aa6ba;
+  --map-trail: #b4553a;
+  /* The paper the painted map levels fade into: around the picture, the same colour. */
+  --map-paper: #ecf0e9;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    /* Dark: ink and paper swapped, not a new palette. Warm near-black rather than blue
-       black, so the two themes read as the same site. */
-    --bg: #131210;
-    --surface: #1b1a17;
-    --surface-muted: #201f1b;
-    --surface-raised: #24221e;
-    --border: #2e2c27;
-    --border-strong: #4a4740;
-    --fg: #edebe4;
-    --fg-muted: #b3b0a6;
-    --fg-subtle: #918e84;
-    --accent: #ee8a6a;
-    --accent-hover: #f5a88f;
-    --accent-fg: #1b0c06;
-    --accent-soft: #3a1d14;
-    --focus: #ee8a6a;
+    /* Dark: a forest at night. Green-black rather than neutral, so the two themes read
+       as the same place. */
+    --bg: #0e1513;
+    --surface: #141d1a;
+    --surface-muted: #18221e;
+    --surface-raised: #1c2723;
+    --border: #25322d;
+    --border-strong: #3d4f47;
+    --fg: #e5ece7;
+    --fg-muted: #a8b8af;
+    --fg-subtle: #8a9b91;
+    --accent: #7dbad3;
+    --accent-hover: #a2cfe1;
+    --accent-fg: #06202b;
+    --accent-soft: #14303b;
+    --focus: #7dbad3;
 
-    --highlight: #ee8a6a;
+    --highlight: #7dbad3;
 
-    --button-primary: #edebe4;
-    --button-primary-hover: #d6d3ca;
-    --button-primary-fg: #131210;
+    --button-primary: #e5ece7;
+    --button-primary-hover: #cdd8d1;
+    --button-primary-fg: #0e1513;
     --button-primary-edge: transparent;
-    --button-primary-ring: #ee8a6a;
+    --button-primary-ring: #7dbad3;
 
     --danger: #f2837b;
     --danger-soft: #38191a;
@@ -155,32 +169,41 @@
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
     --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);
     --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55);
+
+    --map-ground: #111a17;
+    --map-contour: #283730;
+    --map-contour-index: #44574d;
+    --map-profile: #1b2722;
+    --map-water: #17303a;
+    --map-water-edge: #3b6878;
+    --map-trail: #e0896b;
+    --map-paper: #111a17;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #131210;
-  --surface: #1b1a17;
-  --surface-muted: #201f1b;
-  --surface-raised: #24221e;
-  --border: #2e2c27;
-  --border-strong: #4a4740;
-  --fg: #edebe4;
-  --fg-muted: #b3b0a6;
-  --fg-subtle: #918e84;
-  --accent: #ee8a6a;
-  --accent-hover: #f5a88f;
-  --accent-fg: #1b0c06;
-  --accent-soft: #3a1d14;
-  --focus: #ee8a6a;
+  --bg: #0e1513;
+  --surface: #141d1a;
+  --surface-muted: #18221e;
+  --surface-raised: #1c2723;
+  --border: #25322d;
+  --border-strong: #3d4f47;
+  --fg: #e5ece7;
+  --fg-muted: #a8b8af;
+  --fg-subtle: #8a9b91;
+  --accent: #7dbad3;
+  --accent-hover: #a2cfe1;
+  --accent-fg: #06202b;
+  --accent-soft: #14303b;
+  --focus: #7dbad3;
 
-  --highlight: #ee8a6a;
+  --highlight: #7dbad3;
 
-  --button-primary: #edebe4;
-  --button-primary-hover: #d6d3ca;
-  --button-primary-fg: #131210;
+  --button-primary: #e5ece7;
+  --button-primary-hover: #cdd8d1;
+  --button-primary-fg: #0e1513;
   --button-primary-edge: transparent;
-  --button-primary-ring: #ee8a6a;
+  --button-primary-ring: #7dbad3;
 
   --danger: #f2837b;
   --danger-soft: #38191a;
@@ -195,4 +218,13 @@
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);
   --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55);
+
+  --map-ground: #111a17;
+  --map-contour: #283730;
+  --map-contour-index: #44574d;
+  --map-profile: #1b2722;
+  --map-water: #17303a;
+  --map-water-edge: #3b6878;
+  --map-trail: #e0896b;
+  --map-paper: #111a17;
 }

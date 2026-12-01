@@ -2,6 +2,7 @@ import { Grid, Heading, Section, Stack, Text } from "@/ui";
 import { EMPLOYER, ROLES } from "@/data/work";
 import { LabelledRow } from "@/components/editorial/LabelledRow";
 import { WorkCaseCard } from "@/components/work/WorkCaseCard";
+import { ContourField } from "@/components/editorial/ContourField";
 
 /**
  * Professional work, separate from the projects: seven years at Boeing, one labelled row
@@ -13,7 +14,7 @@ export function WorkPage() {
   return (
     <Section pad="lg">
       <Stack gap={0}>
-        <Stack gap={4} className="masthead">
+        <ContourField seed="work" className="masthead">
           <Text eyebrow>{EMPLOYER} &middot; 2018 — 2025</Text>
           <Heading level={1} display>
             Work
@@ -24,7 +25,7 @@ export function WorkPage() {
             software that automates CAD and PLM work. The work is proprietary, so it is
             described in general terms, with no screenshots, part numbers or internal names.
           </Text>
-        </Stack>
+        </ContourField>
 
         {ROLES.map((role) => {
           const id = role.title.toLowerCase().replace(/[^a-z]+/g, "-");

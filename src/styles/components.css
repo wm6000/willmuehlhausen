@@ -1,16 +1,18 @@
-/* Editorial: the masthead, labelled rows and the statement.
+/* Editorial: the masthead and labelled rows.
 
    The page is a column of rows, each opened by a hairline. Inside a row the label takes
    the left third and the content the rest, so the labels line up down the page into a
    table of contents. The 1fr / 2fr split leaves the content column close to a comfortable reading measure at full
    width without a separate max-width. */
-.masthead { padding-bottom: var(--space-7); }
+.masthead { padding: var(--space-7) var(--space-6); margin-bottom: var(--space-7); }
+@media (max-width: 640px) { .masthead { padding: var(--space-6) var(--space-5); } }
 
 .ed-row {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   align-items: start;
   padding-block: var(--space-6) var(--space-8);
-  border-top: 1px solid var(--border);
+  /* Dashed, like a trail on the map: the rows are stops along the page. */
+  border-top: 1px dashed var(--border-strong);
 }
 /* The label is an h2 set as a quiet sans line, not a serif heading: it names the row,
    and the row's content is what should draw the eye. */
@@ -18,11 +20,23 @@
    it. For the project grid, where pictures squeezed into two-thirds turn into thumbnails. */
 .ed-row--wide { grid-template-columns: minmax(0, 1fr); }
 .ed-row__label {
-  font-family: var(--font-sans);
-  font-size: var(--text-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
   font-weight: var(--weight-normal);
-  letter-spacing: 0;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   color: var(--fg-muted);
+}
+/* A small waypoint pin before each row's name, so the left column reads as a map key. */
+.ed-row__label::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.6em;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  vertical-align: 0.05em;
 }
 .ed-prose { max-width: var(--width-prose); }
 
@@ -31,28 +45,12 @@
   .ed-row { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-5) var(--space-7); }
 }
 
-/* The statement sits in the content column, so its left edge lines up with every row's
-   text above and below it, and it is bounded by rules like a row without a label. */
-.ed-statement {
-  padding-block: var(--space-8);
-  padding-left: calc((100% - var(--space-5)) / 3 + var(--space-5));
-  border-top: 1px solid var(--border);
-}
-.ed-statement__line {
-  font-size: var(--text-statement);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  font-weight: var(--weight-medium);
-}
-@media (max-width: 760px) { .ed-statement { padding-left: 0; padding-block: var(--space-7); } }
-
 /* Projects: the grid and its cards.
    Two columns, so each cover is large enough to read as a picture rather than a thumbnail.
    Covers are cropped to one ratio so the titles line up across a row whatever the photo's
    shape — most of the camping photos are portrait and the screenshots are landscape. */
 .post-grid { list-style: none; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-8); }
 @media (max-width: 640px) { .post-grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-7); } }
-
 .post-card__cover,
 .post-card__cover .ui-figure__image { aspect-ratio: 4 / 3; }
 .post-card__cover .ui-figure__image { object-fit: cover; }
@@ -61,9 +59,6 @@
    and the lines at the bottom-left, where a caption on a printed plate would sit. */
 .post-card__plate {
   padding: var(--space-5);
-  background: var(--surface-muted);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
 }
 .post-card__plate-line {
   font-size: var(--text-xl);
@@ -124,7 +119,8 @@
 @media (max-width: 640px) { .shot-grid { grid-template-columns: 1fr; }}
 
 /* Projects: post */
-.post-header { padding-bottom: var(--space-6); border-bottom: 1px solid var(--border); }
+.post-header { padding: var(--space-6); }
+@media (max-width: 640px) { .post-header { padding: var(--space-5); } }
 .post-header__back { font-size: var(--text-sm); }
 .post-header__facts > * + *::before { content: "\00B7"; margin-right: var(--space-4); color: var(--border-strong); }
 .post-header__title { font-size: clamp(var(--text-2xl), 1.4rem + 2.6vw, var(--text-3xl)); }
@@ -221,3 +217,145 @@
 
 /* Post: a plain list of reference links. */
 .post-links { list-style: none; }
+
+/* The picture and what stands on it. A size container, so leader lines can be measured in
+   cqw. One image per theme; the stylesheet shows the one that matches. */
+.view { position: relative; container-type: inline-size; }
+.view__image, .view__image .ui-figure__image { display: block; width: 100%; height: auto; margin: 0; }
+.view__image--dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .view__image--light { display: none; }
+  :root:not([data-theme="light"]) .view__image--dark { display: block; }
+}
+:root[data-theme="dark"] .view__image--light { display: none; }
+:root[data-theme="dark"] .view__image--dark { display: block; }
+
+/* ContourField: map paper with contours behind content — the hero's map carried through
+   mastheads, post headers and plates. The content gets the same halo as
+   the map's place names, so type stays legible over linework in either theme. */
+.contour-field {
+  position: relative;
+  overflow: hidden;
+  background: var(--map-ground);
+  border: 1px solid var(--border-strong);
+}
+.contour-field__map { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; }
+.contour-field__content {
+  position: relative;
+  height: 100%;
+  text-shadow: 0 0 6px var(--map-ground), 0 0 3px var(--map-ground), 0 0 1px var(--map-ground);
+}
+
+/* The home page's map, full screen: the picture fills the window and everything else
+   floats over it. Every picture is 2:1 and fits the window's height: a phone sees its
+   middle, a wider window more of its sides, and land reaches every edge either way.
+   The renders keep what can be clicked in the middle square a phone shows.
+   The painted levels are light-only renders; in the dark theme they are dimmed. */
+.fullmap { position: relative; height: 100vh; height: 100dvh; overflow: hidden; background: var(--map-paper); }
+/* Fitted to the window's height, so every window sees the picture top to bottom and a
+   wider one sees more of its sides; a window wider than the picture fits its width
+   instead and loses a little top and bottom. The crop centres on the view's focus (--fx,
+   --fy: 0 to 1) as far as the picture reaches. --aspect is the picture's width over its
+   height; MapStage sets it and the focus. spread.ts repeats this rule. */
+.fullmap .fullmap__frame {
+  --h: max(100vh, calc(100vw / var(--aspect, 2)));
+  --h: max(100dvh, calc(100vw / var(--aspect, 2)));
+  --w: calc(var(--h) * var(--aspect, 2));
+  position: absolute;
+  width: var(--w);
+  left: clamp(calc(100vw - var(--w)), calc(50vw - var(--fx, 0.5) * var(--w)), 0px);
+  top: clamp(calc(100vh - var(--h)), calc(50vh - var(--fy, 0.5) * var(--h)), 0px);
+  top: clamp(calc(100dvh - var(--h)), calc(50dvh - var(--fy, 0.5) * var(--h)), 0px);
+}
+.cascades__view, .fullmap .view { position: relative; aspect-ratio: var(--aspect, 2); container-type: inline-size; }  /* leader lines measure in cqw */
+.cascades__image, .cascades__image .ui-figure__image { display: block; width: 100%; height: auto; margin: 0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cascades__image .ui-figure__image { filter: brightness(0.8) saturate(0.9); }
+}
+:root[data-theme="dark"] .cascades__image .ui-figure__image { filter: brightness(0.8) saturate(0.9); }
+
+/* What floats: the masthead and breadcrumb bottom left, over the water on the overview;
+   the site's links top right; the credit bottom right. Type gets a halo in the page
+   colour so it reads over the terrain in either theme. */
+.fullmap__masthead,
+.fullmap__nav,
+.fullmap__credit { position: absolute; z-index: 2; text-shadow: 0 0 6px var(--bg), 0 0 3px var(--bg), 0 0 1px var(--bg); }
+/* Compact on purpose: one line of headline, so it sits below the map's labels. */
+.fullmap__masthead { left: var(--space-6); bottom: var(--space-5); max-width: 44rem; }
+.fullmap__headline { font-size: clamp(1.5rem, 1rem + 1.3vw, 2.25rem); line-height: var(--leading-tight); }
+.fullmap__standfirst { font-size: var(--text-base); line-height: var(--leading-snug); }
+.fullmap__crumbs { align-items: baseline; margin-top: var(--space-2); font-family: var(--font-mono); }
+.fullmap__crumbs > * + *::before { content: "/"; margin-right: var(--space-2); color: var(--fg-subtle); }
+.fullmap__nav { top: var(--space-4); right: var(--space-5); align-items: center; font-size: var(--text-sm); }
+/* The mode switch, top left, across from the site's links; on a phone the links drop to
+   a second row under it, since both won't fit across. */
+.fullmap__modes { position: absolute; z-index: 2; top: var(--space-4); left: var(--space-5); }
+/* The 3D map's top-left corner: a way back up (inside a region or on a mountain), then
+   the mode switch. Back is a pill the switch's height, where a thumb finds it first. */
+.fullmap__corner { position: absolute; z-index: 2; top: var(--space-4); left: var(--space-5); align-items: center; }
+.fullmap__back { min-height: 0; padding: var(--space-1) var(--space-4); border-radius: var(--radius-full); font-size: var(--text-sm); background: var(--surface); box-shadow: var(--shadow-sm); }
+.fullmap__credit { right: var(--space-4); bottom: var(--space-2); max-width: 42rem; text-align: right; font-family: var(--font-mono); font-size: 0.625rem; }
+@media (max-width: 900px) {
+  .fullmap__masthead { left: var(--space-4); right: var(--space-4); bottom: var(--space-7); }
+  .fullmap__credit { left: var(--space-4); text-align: left; }
+}
+/* On a phone the credit runs to three lines: the masthead stands clear above it. */
+@media (max-width: 640px) {
+  .fullmap__masthead { bottom: calc(var(--space-7) + 1.5rem); }
+}
+@media (max-width: 640px) {
+  .fullmap__nav { top: calc(var(--space-4) + 2.75rem); left: var(--space-4); right: var(--space-4); gap: var(--space-3); justify-content: flex-start; }
+  .fullmap__modes { left: var(--space-4); }
+  .fullmap__corner { left: var(--space-4); }
+  .fullmap__headline { font-size: 1.5rem; }
+  .fullmap__standfirst { font-size: var(--text-sm); }
+}
+
+/* MapPanel: what a pin opens. A sheet of paper over the map, against the right edge on
+   a wide screen and rising from the bottom on a phone; the map stays in view beside or
+   above it. Back closes it (it is a history entry), as do Escape and its own button. */
+.map-panel {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(26rem, 92vw);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border-left: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  animation: map-panel-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes map-panel-in { from { translate: 100% 0; } to { translate: 0 0; } }
+.map-panel__body { padding: var(--space-5) var(--space-6) var(--space-7); }
+.map-panel__back { align-self: flex-start; margin-left: calc(-1 * var(--space-3)); }
+.map-panel__title { font-size: var(--text-2xl); line-height: var(--leading-tight); }
+.map-panel__facts { padding-block: var(--space-3); border-block: 1px solid var(--border); }
+.map-panel__fact-label { font-family: var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; font-size: 0.625rem; }
+.map-panel__cases { list-style: none; padding: 0; }
+.map-panel__case { padding-left: var(--space-3); border-left: 2px solid var(--accent); }
+@media (max-width: 640px), (max-aspect-ratio: 4/5) {
+  .map-panel {
+    top: auto;
+    left: 0;
+    width: auto;
+    max-height: 72vh;
+    max-height: 72dvh;
+    border-left: 0;
+    border-top: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    animation-name: map-panel-up;
+  }
+  .map-panel__body { padding: var(--space-4) var(--space-5) var(--space-6); }
+}
+@keyframes map-panel-up { from { translate: 0 100%; } to { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .map-panel { animation: none; } }
+
+
+/* The 3D map prototype (/prototype): the map fills the window under the home page's own
+   masthead, links, mode switch and credit (the .fullmap rules above). */
+.flight-page__map { position: absolute; inset: 0; }
+/* The featured projects: a row of logos on the map, between Projects and About. */
+.flight-featured { align-items: flex-start; justify-content: center; }

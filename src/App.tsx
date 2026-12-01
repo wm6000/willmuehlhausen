@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 
 import { PageShell } from "@/layout/PageShell";
 import { AboutPage } from "@/pages/AboutPage";
@@ -13,8 +13,14 @@ export function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* The home page is a full-screen map, outside the site's header and footer; a
+            level deeper is a region, or a region's mountain. */}
+        <Route index element={<HomePage />} />
+        <Route path="cascades/:region" element={<HomePage />} />
+        <Route path="cascades/:region/:mountain" element={<HomePage />} />
+        {/* The 3D map was tried out here before it became the home page. */}
+        <Route path="prototype" element={<Navigate to="/" replace />} />
         <Route element={<PageShell />}>
-          <Route index element={<HomePage />} />
           <Route path="work" element={<WorkPage />} />
           <Route path="work/:slug" element={<WorkCasePage />} />
           <Route path="projects" element={<ProjectsPage />} />

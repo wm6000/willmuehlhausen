@@ -36,11 +36,8 @@ export function Post() {
         <Link to={EXTERNAL.recadvisor} external>
           recadvisor.app
         </Link>{" "}
-        with its API on Cloud Run, and it is invite-only. If you want to give it a try,{" "}
-        <Link to={EXTERNAL.email} external>
-          email me
-        </Link>
-        .
+        with its API on Cloud Run, and it is invite-only. If you want to give it a try, email me
+        at {EXTERNAL.email}.
       </StatusNotice>
 
       <PostSection id="why" title="Why I built RecAdvisor">

@@ -36,7 +36,7 @@ export function SiteHeader() {
           </Row>
           <Row gap={2} className="header__actions">
             <Link to={EXTERNAL.resume} variant="plain" external className="header__link">
-              Résumé
+              Resume
             </Link>
             <ThemeToggle />
           </Row>

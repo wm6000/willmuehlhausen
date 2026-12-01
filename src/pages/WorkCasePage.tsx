@@ -4,6 +4,7 @@ import { Heading, Link, Row, Section, Stack, Text } from "@/ui";
 import { EMPLOYER, caseBySlug, hasWriteUp } from "@/data/work";
 import { PostSection } from "@/components/projects/PostSection";
 import { NotFoundPage } from "@/pages/NotFoundPage";
+import { ContourField } from "@/components/editorial/ContourField";
 
 /**
  * One case study's write-up: the problem, what I built, what changed. It exists only for
@@ -23,7 +24,7 @@ export function WorkCasePage() {
   return (
     <Stack>
       <Section pad="lg" narrow>
-        <Stack gap={5} className="post-header">
+        <ContourField seed={item.slug} gap={5} className="post-header">
           <Link to="/work" variant="quiet" className="post-header__back">
             ← All work
           </Link>
@@ -41,7 +42,7 @@ export function WorkCasePage() {
               {role.when}
             </Text>
           </Row>
-        </Stack>
+        </ContourField>
       </Section>
 
       <Section pad="sm" narrow>

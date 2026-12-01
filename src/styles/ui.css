@@ -464,3 +464,384 @@
   background: var(--surface-muted);
 }
 .ui-figure__caption { font-size: var(--text-xs); color: var(--fg-subtle); }
+
+/* TopoMap: contour lines, as texture. Hairlines whatever the scale they are drawn at. */
+.ui-topo { display: block; width: 100%; height: auto; }
+.ui-topo__contour { fill: none; stroke: var(--map-contour); stroke-width: 0.9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ui-topo__contour--index { stroke: var(--map-contour-index); stroke-width: 1.5; }
+
+/* ViewPin: a point on a picture, a head (name over logo) elsewhere, and a leader line
+   between them. The link box itself is the whole picture and lets clicks through; only
+   the head takes them. The leader is positioned at its point and rotated about its foot. */
+.ui-view-pin { position: absolute; inset: 0; pointer-events: none; color: var(--fg); text-decoration: none; }
+.ui-view-pin__leader {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 2px;
+  height: var(--length);
+  background: var(--accent);
+  transform-origin: 50% 100%;
+  transform: translate(-50%, -100%) rotate(var(--angle));
+}
+.ui-view-pin__point {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 10px;
+  height: 10px;
+  translate: -50% -50%;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.ui-view-pin__head {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  pointer-events: auto;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.ui-view-pin__marker {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  transition: transform var(--duration-base) var(--ease);
+}
+.ui-view-pin__logo { display: block; width: 26px; height: 26px; }
+.ui-view-pin__text {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px var(--space-2);
+  line-height: 1.25;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.ui-view-pin__label { font-size: 0.875rem; }
+.ui-view-pin__place { font-size: 0.6875rem; color: var(--fg-subtle); }
+.ui-view-pin:hover .ui-view-pin__marker,
+.ui-view-pin:focus-visible .ui-view-pin__marker { transform: scale(1.1); }
+.ui-view-pin:hover .ui-view-pin__label { color: var(--accent); }
+.ui-view-pin:focus-visible { outline: none; }
+.ui-view-pin:focus-visible .ui-view-pin__text { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ui-view-pin__marker { transition: none; } }
+
+@media (max-width: 640px) {
+  /* On a phone the picture is too small for names: each pin keeps its logo, and the
+     featured cards right below say whose it is. */
+  .ui-view-pin__text { display: none; }
+  .ui-view-pin__marker { width: 30px; height: 30px; }
+  .ui-view-pin__logo { width: 18px; height: 18px; }
+}
+
+/* MapStage: the frame the map's levels play in. Content settles in on arrival; when a
+   target is chosen it scales toward that point and fades at the end, while a layer of
+   cloud gathers over it, so the cut to the next level is a descent through weather. On
+   arrival the cloud parts. Under reduced motion all of it becomes a short fade. */
+.ui-map-stage { position: relative; overflow: hidden; }
+.ui-map-stage__inner { transform-origin: var(--x, 50%) var(--y, 50%); animation: ui-map-arrive 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.ui-map-stage--zooming .ui-map-stage__inner { animation: ui-map-zoom 560ms cubic-bezier(0.55, 0, 0.85, 0.35) forwards; }
+@keyframes ui-map-arrive { from { transform: scale(1.12); } to { transform: none; } }
+@keyframes ui-map-zoom {
+  0% { transform: none; opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: scale(3.4); opacity: 0.2; }
+}
+.ui-map-stage__clouds {
+  position: absolute;
+  inset: -15%;
+  background: url("/cascades/clouds.webp") center / cover no-repeat;
+  pointer-events: none;
+  transform-origin: var(--x, 50%) var(--y, 50%);
+  animation: ui-map-clouds-part 900ms cubic-bezier(0.3, 0.6, 0.3, 1) both;
+}
+.ui-map-stage--zooming .ui-map-stage__clouds { animation: ui-map-clouds-gather 560ms cubic-bezier(0.5, 0, 0.8, 0.5) both; }
+@keyframes ui-map-clouds-gather { from { opacity: 0; transform: scale(2.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes ui-map-clouds-part { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.8); } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-map-stage__inner { animation: ui-map-fade 160ms linear both; }
+  .ui-map-stage--zooming .ui-map-stage__inner { animation: ui-map-fade-out 120ms linear forwards; }
+  .ui-map-stage__clouds, .ui-map-stage--zooming .ui-map-stage__clouds { animation: none; opacity: 0; }
+}
+@keyframes ui-map-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ui-map-fade-out { to { opacity: 0; } }
+
+/* MapAreas: regions over a picture. A light tint at rest, darker on hover. */
+.ui-map-areas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ui-map-areas__area path {
+  fill: color-mix(in srgb, var(--accent) 8%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: fill var(--duration-fast) var(--ease), stroke-width var(--duration-fast) var(--ease);
+}
+.ui-map-areas__area:hover path,
+.ui-map-areas__area:focus-visible path { fill: color-mix(in srgb, var(--accent) 20%, transparent); stroke-width: 2.5; stroke-dasharray: none; }
+.ui-map-areas__area:focus { outline: none; }
+.ui-map-areas__area:focus-visible path { stroke: var(--focus); stroke-width: 3; }
+
+/* MapChip: a region's name lettered onto the land, as a printed map names a range:
+   spaced serif capitals with a halo, the section small beneath. */
+.ui-map-chip,
+.ui-map-pin { position: absolute; left: var(--x); top: var(--y); white-space: nowrap; }
+.ui-map-chip {
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  pointer-events: none;
+  text-shadow: 0 0 8px var(--map-paper), 0 0 4px var(--map-paper), 0 0 2px var(--map-paper);
+}
+.ui-map-chip__title {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 0.7rem + 0.9vw, 1.5rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--fg);
+  margin-right: -0.32em;  /* letter-spacing trails the last letter; keep it centred */
+}
+.ui-map-chip__detail { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); }
+
+/* MapPin: a diamond on the summit, the name beside it. A lead pin (one that opens a level
+   of its own) sets its name in a chip. Near the right edge the name runs left. */
+.ui-map-pin { display: flex; align-items: center; gap: var(--space-2); translate: -7px -50%; color: var(--fg); text-decoration: none; }
+.ui-map-pin--end { flex-direction: row-reverse; translate: calc(-100% + 7px) -50%; }
+.ui-map-pin__mark {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  rotate: 45deg;
+  background: var(--accent);
+  border: 2px solid var(--map-paper);
+  transition: scale var(--duration-fast) var(--ease);
+}
+.ui-map-pin__chip {
+  display: grid;
+  padding: 2px var(--space-2);
+  text-shadow: 0 0 6px var(--map-paper), 0 0 3px var(--map-paper), 0 0 1px var(--map-paper);
+}
+.ui-map-pin--end .ui-map-pin__chip { justify-items: end; }
+.ui-map-pin__label { font-family: var(--font-sans); font-size: 0.9375rem; font-weight: var(--weight-semibold); }
+.ui-map-pin__detail { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--fg-muted); }
+.ui-map-pin--lead .ui-map-pin__chip {
+  padding: var(--space-1) var(--space-3);
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  text-shadow: none;
+}
+/* A personal place: a round mark in the map's trail colour, apart from the work's diamonds. */
+.ui-map-pin--personal .ui-map-pin__mark { rotate: none; border-radius: var(--radius-full); background: var(--map-trail); }
+.ui-map-pin:hover .ui-map-pin__mark,
+.ui-map-pin:focus-visible .ui-map-pin__mark { scale: 1.3; }
+.ui-map-pin:hover .ui-map-pin__label,
+.ui-map-pin:focus-visible .ui-map-pin__label { color: var(--accent); }
+.ui-map-pin:focus { outline: none; }
+.ui-map-pin:focus-visible .ui-map-pin__chip { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .ui-map-chip__title { font-size: 0.75rem; letter-spacing: 0.12em; margin-right: -0.12em; }
+  .ui-map-chip__detail, .ui-map-pin__detail { display: none; }
+  .ui-map-pin__label { font-size: 0.8125rem; }
+  /* Long names wrap rather than run off a narrow picture. */
+  .ui-map-pin { white-space: normal; }
+  .ui-map-pin__chip { max-width: 40vw; line-height: 1.2; }
+  .ui-map-pin__mark { width: 12px; height: 12px; }
+}
+/* Night clouds: the same layer, dimmed, so the descent doesn't flash white in the dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ui-map-stage__clouds { filter: brightness(0.32) saturate(0.6); }
+}
+:root[data-theme="dark"] .ui-map-stage__clouds { filter: brightness(0.32) saturate(0.6); }
+
+/* Segmented: linked options in one pill, the current one filled. */
+.ui-segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.ui-segmented__option {
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
+}
+.ui-segmented__option:hover { color: var(--fg); }
+.ui-segmented__option--current { background: var(--accent); color: var(--accent-fg); }
+.ui-segmented__option--current:hover { color: var(--accent-fg); }
+.ui-segmented__option:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ui-segmented__option { transition: none; } }
+
+/* FlightMap: a live 3D map filling its box. Markers are MapLibre's; what is inside them
+   is ours, set in the same type as the painted map's pins and lettering (MapPin,
+   MapChip) so the two read as one map. Labels get a halo in the map's paper colour. */
+.ui-flight { position: relative; overflow: hidden; }
+.ui-flight__canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 450ms var(--ease); }
+/* Shown once the map has drawn its first frame, rather than tiles popping in. */
+.ui-flight--ready .ui-flight__canvas { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ui-flight__canvas { transition: none; } }
+.ui-flight__marker { pointer-events: none; }
+.ui-flight__marker > * { pointer-events: auto; }
+
+.ui-flight-pin {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  translate: -7px 0;   /* the mark's centre, not the box's edge, on the spot */
+}
+/* A pin near the right of the screen reads leftward from its mark (FlightMap sets data-side). */
+.ui-flight__marker[data-side="end"] .ui-flight-pin { flex-direction: row-reverse; translate: calc(-100% + 7px) 0; text-align: right; }
+.ui-flight__marker[data-side="end"] .ui-flight-pin__chip { justify-items: end; }
+.ui-flight-pin__mark {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  rotate: 45deg;
+  background: var(--accent);
+  border: 2px solid var(--map-paper);
+  transition: scale var(--duration-fast) var(--ease);
+}
+.ui-flight-pin--personal .ui-flight-pin__mark { rotate: none; border-radius: var(--radius-full); background: var(--map-trail); }
+.ui-flight-pin__chip {
+  display: grid;
+  padding: 2px var(--space-2);
+  text-shadow: 0 0 6px var(--map-paper), 0 0 3px var(--map-paper), 0 0 1px var(--map-paper);
+}
+.ui-flight-pin--lead .ui-flight-pin__chip,
+.ui-flight-pin--boxed .ui-flight-pin__chip {
+  padding: var(--space-1) var(--space-3);
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  text-shadow: none;
+}
+.ui-flight-pin__label { font-family: var(--font-sans); font-size: 0.9375rem; font-weight: var(--weight-semibold); }
+.ui-flight-pin__detail { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--fg-muted); }
+.ui-flight-pin:hover .ui-flight-pin__mark, .ui-flight-pin:focus-visible .ui-flight-pin__mark { scale: 1.3; }
+.ui-flight-pin:hover .ui-flight-pin__label, .ui-flight-pin:focus-visible .ui-flight-pin__label { color: var(--accent); }
+.ui-flight-pin:focus { outline: none; }
+.ui-flight-pin:focus-visible .ui-flight-pin__chip { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.ui-flight-label {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+  text-shadow: 0 0 8px var(--map-paper), 0 0 4px var(--map-paper), 0 0 2px var(--map-paper);
+}
+.ui-flight-label__title {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 0.7rem + 0.9vw, 1.5rem);
+  letter-spacing: 0.32em;
+  margin-right: -0.32em;  /* letter-spacing trails the last letter; keep it centred */
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ui-flight-label__detail { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); }
+.ui-flight-label:hover .ui-flight-label__title { color: var(--accent); }
+.ui-flight-label:focus { outline: none; }
+.ui-flight-label:focus-visible .ui-flight-label__title { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.ui-flight-logo { display: grid; justify-items: center; gap: var(--space-1); color: var(--fg); text-decoration: none; }
+.ui-flight-logo__label {
+  padding: 1px var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+.ui-flight-logo__ring {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  transition: transform var(--duration-base) var(--ease);
+}
+.ui-flight-logo__img { display: block; width: 26px; height: 26px; }
+.ui-flight-logo:hover .ui-flight-logo__ring { transform: scale(1.1); }
+.ui-flight-logo:hover .ui-flight-logo__label { color: var(--accent); }
+.ui-flight-logo:focus { outline: none; }
+.ui-flight-logo:focus-visible .ui-flight-logo__ring { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* A logo stood off its spot: a zero-size box on the spot, a leader line up from it, and
+   the logo where the line ends. --s scales the whole lean down on a phone. */
+.ui-flight-lean { --s: 1; position: relative; display: block; width: 0; height: 0; }
+.ui-flight-lean__stem {
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  width: 2px;
+  height: calc(var(--len) * var(--s));
+  background: var(--accent);
+  transform-origin: 50% 100%;
+  rotate: var(--angle);
+}
+.ui-flight-lean__point {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.ui-flight-logo--lean {
+  position: absolute;
+  left: calc(var(--dx) * var(--s));
+  bottom: calc(var(--rise) * var(--s));
+  translate: -50% 0;
+}
+
+@media (max-width: 640px) {
+  .ui-flight-label__title { font-size: 0.75rem; letter-spacing: 0.12em; margin-right: -0.12em; }
+  .ui-flight-label__detail, .ui-flight-pin__detail { display: none; }
+  .ui-flight-logo__label { display: none; }
+  .ui-flight-logo__ring { width: 34px; height: 34px; }
+  .ui-flight-logo__img { width: 20px; height: 20px; }
+  .ui-flight-lean { --s: 0.45; }
+  .ui-flight-pin__label { font-size: 0.8125rem; }
+  /* Long names wrap rather than run off a narrow screen. */
+  .ui-flight-pin { white-space: normal; }
+  .ui-flight-pin__chip { max-width: 40vw; line-height: 1.2; }
+  .ui-flight-pin__mark { width: 12px; height: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .ui-flight-pin__mark, .ui-flight-logo__ring { transition: none; } }

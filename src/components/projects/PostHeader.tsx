@@ -1,6 +1,7 @@
 import { Heading, Link, Row, Stack, Text } from "@/ui";
 import { TAG_LABELS, type Project } from "@/data/projects";
 import { formatDate } from "@/lib/dates";
+import { ContourField } from "@/components/editorial/ContourField";
 
 export type PostHeaderProps = {
   project: Project;
@@ -19,7 +20,7 @@ export function PostHeader({ project }: PostHeaderProps) {
       : `${formatDate(project.date)} · updated ${formatDate(project.updated)}`;
 
   return (
-    <Stack gap={5} className="post-header">
+    <ContourField seed={project.slug} gap={5} className="post-header">
       <Link to="/projects" variant="quiet" className="post-header__back">
         ← All projects
       </Link>
@@ -44,6 +45,6 @@ export function PostHeader({ project }: PostHeaderProps) {
           {project.tags.map((tag) => TAG_LABELS[tag]).join(" / ")}
         </Text>
       </Row>
-    </Stack>
+    </ContourField>
   );
 }
