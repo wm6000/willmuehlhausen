@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 
 import { Post as CarCampingBedsPost } from "@/components/projects/car-camping-beds/Post";
 import { Post as DisasterResponsePost } from "@/components/projects/disaster-response-pipeline/Post";
+import { Post as MeshFireDetectionPost } from "@/components/projects/mesh-fire-detection/Post";
 import { Post as RecAdvisorPost } from "@/components/projects/recadvisor/Post";
 import { Post as WhaleBlogPost } from "@/components/projects/whale-blog/Post";
 
@@ -14,6 +15,7 @@ import { Post as WhaleBlogPost } from "@/components/projects/whale-blog/Post";
  * Adding a project is two edits: an entry in PROJECTS, and a line here.
  */
 export const POSTS: Record<string, ComponentType> = {
+  "mesh-fire-detection": MeshFireDetectionPost,
   recadvisor: RecAdvisorPost,
   "disaster-response-pipeline": DisasterResponsePost,
   "whale-blog": WhaleBlogPost,
