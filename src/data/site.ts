@@ -42,6 +42,9 @@ export const EXTERNAL = {
    * link would 404 for everyone who isn't me.
    */
   recadvisor: "https://recadvisor.app",
+  /** Public, unlike RecAdvisor's repos, so the post links to the organisation. */
+  meshFireDetection: "https://meshfiredetection.org",
+  meshFireDetectionGithub: "https://github.com/mesh-fire-detection",
 } as const;
 
 export const COLOPHON = "Built with React, TypeScript and Vite.";

@@ -49,6 +49,17 @@ export const TAG_LABELS: Record<ProjectTag, string> = {
 
 export const PROJECTS: readonly Project[] = [
   {
+    slug: "mesh-fire-detection",
+    title: "Mesh Fire Detection",
+    // The day I first committed to the backend, from its history.
+    date: "2026-09-16",
+    updated: "2026-11-25",
+    blurb:
+      "An open, low-cost wildfire-sensor mesh for Washington ridges: LoRa nodes on Meshtastic, cellular gateways, and a backend I built that tells you which nodes are really reporting.",
+    tags: ["platform", "pipelines"],
+    kind: "Open source",
+  },
+  {
     slug: "recadvisor",
     title: "RecAdvisor Blog 1",
     date: "2026-09-16",

@@ -33,6 +33,10 @@ src/components/projects/
     whale-blog/
         Post.tsx                      this project's body
         WhaleMap.tsx                  three Leaflet maps from one component
+    mesh-fire-detection/
+        Post.tsx                      prose only, from the public org's
+                                      commit history; only my commits are
+                                      described as mine
     car-camping-beds/
         Post.tsx                      prose, a build log of four versions
         VersionList.tsx               renders them, reusing the timeline styles
