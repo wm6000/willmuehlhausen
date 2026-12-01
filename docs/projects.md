@@ -23,6 +23,9 @@ src/components/projects/
                                       lives in another, private repo
         ChapterList.tsx               renders the dated build log
         timeline.ts                   the chapters — the only file an append touches
+    recadvisor-2/
+        Post.tsx                      Blog 2, after the dev release; prose
+                                      only, from the private repos' history
     disaster-response-pipeline/
         Post.tsx                      this project's body
         Classifier.tsx                the trained model, run in the browser
