@@ -359,3 +359,31 @@
 .flight-page__map { position: absolute; inset: 0; }
 /* The featured projects: a row of logos on the map, between Projects and About. */
 .flight-featured { align-items: flex-start; justify-content: center; }
+
+.map-panel__handle { display: none; }
+@media (max-width: 640px), (max-aspect-ratio: 4/5) {
+  .fullmap__masthead, .fullmap__credit, .fullmap__nav { pointer-events: none; }
+  .fullmap__masthead a, .fullmap__nav a, .fullmap__nav button { pointer-events: auto; }
+  .map-panel { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .map-panel__handle {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    background: var(--surface);
+    color: var(--fg);
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .map-panel__handle::before {
+    content: "";
+    display: block;
+    width: 2rem;
+    height: 3px;
+    margin: var(--space-1) auto;
+    border-radius: var(--radius-full);
+    background: var(--fg-subtle);
+  }
+  .map-panel--lowered #map-sheet-content { display: none; }
+}

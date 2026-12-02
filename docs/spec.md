@@ -52,6 +52,8 @@ terms. No images, part numbers or internal names.
 
 ## The map (2026-11-24; live 3D since 2026-11-30)
 
+On phones, swipe down from the top of a detail sheet or tap Show map to lower it. Swipe up on the handle or tap Show details to reopen it.
+
 The home page is a map of the Washington Cascades that you descend into. Since
 2026-11-30 it is **live 3D on set camera paths** (MapLibre, `CascadesFlight`): the reader
 can't drag, zoom or rotate it; clicking a region, its outline or its name, flies the

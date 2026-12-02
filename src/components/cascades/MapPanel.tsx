@@ -1,4 +1,4 @@
-import { Box, Button, Figure, Heading, Link, Row, Stack, Text } from "@/ui";
+import { MapSheet, Button, Figure, Heading, Link, Row, Stack, Text } from "@/ui";
 import { isVisible } from "@/data/projects";
 import type { Project } from "@/data/projects";
 import type { Role } from "@/data/work";
@@ -46,7 +46,7 @@ function Facts({ facts }: { facts: readonly Fact[] }) {
 
 export function MapPanel({ item, onClose }: MapPanelProps) {
   return (
-    <Box className="map-panel">
+    <MapSheet>
       <Stack gap={5} className="map-panel__body">
         <Button variant="ghost" onClick={onClose} className="map-panel__back">
           ← Back to map
@@ -61,7 +61,7 @@ export function MapPanel({ item, onClose }: MapPanelProps) {
           <InfoSheetBody sheet={item.sheet} />
         )}
       </Stack>
-    </Box>
+    </MapSheet>
   );
 }
 

@@ -26,6 +26,7 @@ export type { BoxBackground, BoxPad, BoxProps } from "@/ui/box/Box";
 export { Section } from "@/ui/box/Section";
 export type { SectionProps } from "@/ui/box/Section";
 
+export { MapSheet } from "@/ui/controls/MapSheet";
 export { Button } from "@/ui/controls/Button";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "@/ui/controls/Button";
 export { ButtonLink } from "@/ui/controls/ButtonLink";
