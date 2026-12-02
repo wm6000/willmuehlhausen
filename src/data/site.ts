@@ -16,7 +16,7 @@ export const SITE = {
    */
   headline: "Engineer. Builder.",
   /** The line under the headline: how to read the home page, which is a map. */
-  standfirst: "Explore my portfolio by exploring the Cascades.",
+  standfirst: "Explore my work across the Cascades.",
   /** The home page's masthead in its Personal mode: the places, not the work. */
   personal: {
     headline: "Mostly mountains.",
