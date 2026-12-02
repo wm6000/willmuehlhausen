@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { ReactNode, TouchEvent } from "react";
 
 export function MapSheet({ children }: { children: ReactNode }) {
@@ -19,7 +19,13 @@ export function MapSheet({ children }: { children: ReactNode }) {
     if (!origin || !touch) return;
     const delta = touch.clientY - origin.y;
     if (Math.abs(delta) > 42 && Math.abs(delta) > Math.abs(touch.clientX - origin.x)) {
+      // Moving the handle under the finger can synthesize a second tap on release.
+      if (event.cancelable) event.preventDefault();
       setLowered(delta > 0);
+    } else if (Math.abs(delta) < 8 && Math.abs(touch.clientX - origin.x) < 8 &&
+      event.target instanceof Element && event.target.closest(".map-panel__handle") && event.cancelable) {
+      event.preventDefault();
+      setLowered(!lowered);
     }
   }
 
