@@ -432,3 +432,43 @@
   }
   .fullmap__standfirst, .fullmap__crumbs { grid-column: 1 / -1; }
 }
+
+.map-footer, .map-footer__details { display: contents; }
+.map-footer__toggle { display: none; }
+@media (max-width: 900px), (max-height: 500px) {
+  .map-footer {
+    position: absolute;
+    z-index: 2;
+    left: max(var(--space-2), env(safe-area-inset-left));
+    bottom: max(var(--space-2), env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    max-width: calc(100% - var(--space-4));
+    gap: var(--space-1);
+    pointer-events: none;
+  }
+  .map-footer__toggle {
+    display: block;
+    pointer-events: auto;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background: var(--surface);
+    color: var(--fg);
+    font: var(--text-sm)/var(--leading-snug) var(--font-sans);
+    cursor: pointer;
+  }
+  .map-footer__details { display: none; }
+  .map-footer__toggle[aria-expanded="true"] + .map-footer__details {
+    display: grid;
+    gap: var(--space-1);
+    max-height: 45vh;
+    overflow: auto;
+    pointer-events: auto;
+  }
+  .map-footer .fullmap__masthead, .map-footer .fullmap__credit {
+    position: static;
+    max-width: 100%;
+  }
+}

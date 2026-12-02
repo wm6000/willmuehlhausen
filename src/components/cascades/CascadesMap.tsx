@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 
-import { Box, Figure, Link, MapAreas, MapChip, MapPin, MapStage, Row, Segmented, Stack, Text, ViewPin } from "@/ui";
+import { MapFooter, Box, Figure, Link, MapAreas, MapChip, MapPin, MapStage, Row, Segmented, Stack, Text, ViewPin } from "@/ui";
 import type { MapAreaLink, MapPoint } from "@/ui";
 import { OVERVIEW, REGIONS, mountainPath, regionByName, regionPath } from "@/data/cascades";
 import type { MapViewData, Mountain, Region, RegionKey } from "@/data/cascades";
@@ -352,25 +352,30 @@ export function CascadesMap({ region, mountain, summit, summitNames, featured, c
         {content}
       </MapStage>
 
-      <Stack gap={2} className="fullmap__masthead">
-        {children}
-        {/* A trail of one ("Cascades") says nothing; it appears once there is a way back. */}
-        {crumbs.length < 2 ? null : (
-        <Row gap={2} wrap as="nav" ariaLabel="Where you are on the map" className="fullmap__crumbs">
-          {crumbs.map((c, i) =>
-            i === last || c.to === undefined ? (
-              <Text key={c.label} inline size="sm" mono>
-                {c.label}
-              </Text>
-            ) : (
-              <Link key={c.label} to={c.to} variant="quiet">
-                {c.label}
-              </Link>
-            ),
+      <MapFooter>
+        <Stack gap={2} className="fullmap__masthead">
+          {children}
+          {/* A trail of one ("Cascades") says nothing; it appears once there is a way back. */}
+          {crumbs.length < 2 ? null : (
+          <Row gap={2} wrap as="nav" ariaLabel="Where you are on the map" className="fullmap__crumbs">
+            {crumbs.map((c, i) =>
+              i === last || c.to === undefined ? (
+                <Text key={c.label} inline size="sm" mono>
+                  {c.label}
+                </Text>
+              ) : (
+                <Link key={c.label} to={c.to} variant="quiet">
+                  {c.label}
+                </Link>
+              ),
+            )}
+          </Row>
           )}
-        </Row>
-        )}
-      </Stack>
+        </Stack>
+        <Text size="xs" tone="subtle" className="fullmap__credit">
+          {summitLevel ? SUMMIT_CREDIT : PAINTED_CREDIT}
+        </Text>
+      </MapFooter>
 
       <Segmented
         ariaLabel="What the map shows"
@@ -397,9 +402,7 @@ export function CascadesMap({ region, mountain, summit, summitNames, featured, c
         <ThemeToggle />
       </Row>
 
-      <Text size="xs" tone="subtle" className="fullmap__credit">
-        {summitLevel ? SUMMIT_CREDIT : PAINTED_CREDIT}
-      </Text>
+
 
       {open === undefined ? null : <MapPanel key={search.get("open")} item={open} onClose={closePanel} />}
     </Box>
