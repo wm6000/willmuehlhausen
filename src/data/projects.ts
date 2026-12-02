@@ -176,7 +176,6 @@ export const PROJECTS: readonly Project[] = [
       kind: "plate",
       lines: ["Low Tide 92, 181 cm", "124 / 92 / 120 mm", "Four CAD tools tried"],
     },
-    draft: true,
   },
   {
     slug: "rooftop-tent",
@@ -191,7 +190,6 @@ export const PROJECTS: readonly Project[] = [
       kind: "plate",
       lines: ["Foldable hardshell", "Foam-core fiberglass", "Designed in Onshape"],
     },
-    draft: true,
   },
   {
     slug: "truck-platform",
@@ -206,7 +204,6 @@ export const PROJECTS: readonly Project[] = [
       kind: "plate",
       lines: ["Elevated platform", "For field crews", "Trout Unlimited"],
     },
-    draft: true,
   },
   {
     slug: "fpv-drone",
@@ -221,7 +218,6 @@ export const PROJECTS: readonly Project[] = [
       kind: "plate",
       lines: ["Bought as parts", "Built and soldered", "Programmed"],
     },
-    draft: true,
   },
 ];
 
