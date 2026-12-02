@@ -77,7 +77,7 @@
   --border-strong: #a3b3a6;
   --fg: #17251f;
   --fg-muted: #3d4f46;
-  --fg-subtle: #5b6e64;
+  --fg-subtle: #4c6055;
   /* The one colour. Lake blue, for links, chevrons, pins and the active nav item — the
      marks that say "this goes somewhere". It carries text on the ground and on a muted
      panel at better than 5:1. The trail alone stays warm, in --map-trail. */
@@ -127,34 +127,35 @@
   --map-trail: #b4553a;
   /* The paper the painted map levels fade into: around the picture, the same colour. */
   --map-paper: #ecf0e9;
+  --terrain-filter: none;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     /* Dark: a forest at night. Green-black rather than neutral, so the two themes read
        as the same place. */
-    --bg: #0e1513;
-    --surface: #141d1a;
-    --surface-muted: #18221e;
-    --surface-raised: #1c2723;
-    --border: #25322d;
-    --border-strong: #3d4f47;
-    --fg: #e5ece7;
-    --fg-muted: #a8b8af;
-    --fg-subtle: #8a9b91;
-    --accent: #7dbad3;
+    --bg: #182128;
+    --surface: #202c34;
+    --surface-muted: #26343d;
+    --surface-raised: #30404a;
+    --border: #384953;
+    --border-strong: #657983;
+    --fg: #eff2ee;
+    --fg-muted: #ccd6d7;
+    --fg-subtle: #afbec1;
+    --accent: #98d2e9;
     --accent-hover: #a2cfe1;
     --accent-fg: #06202b;
     --accent-soft: #14303b;
-    --focus: #7dbad3;
+    --focus: #98d2e9;
 
-    --highlight: #7dbad3;
+    --highlight: #98d2e9;
 
-    --button-primary: #e5ece7;
+    --button-primary: #eff2ee;
     --button-primary-hover: #cdd8d1;
-    --button-primary-fg: #0e1513;
+    --button-primary-fg: #182128;
     --button-primary-edge: transparent;
-    --button-primary-ring: #7dbad3;
+    --button-primary-ring: #98d2e9;
 
     --danger: #f2837b;
     --danger-soft: #38191a;
@@ -170,40 +171,41 @@
     --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);
     --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55);
 
-    --map-ground: #111a17;
-    --map-contour: #283730;
-    --map-contour-index: #44574d;
-    --map-profile: #1b2722;
+    --map-ground: #1b2a31;
+    --map-contour: #35484e;
+    --map-contour-index: #52696e;
+    --map-profile: #293d43;
     --map-water: #17303a;
     --map-water-edge: #3b6878;
     --map-trail: #e0896b;
-    --map-paper: #111a17;
+    --map-paper: #1b2a31;
+  --terrain-filter: brightness(.69) saturate(.62);
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0e1513;
-  --surface: #141d1a;
-  --surface-muted: #18221e;
-  --surface-raised: #1c2723;
-  --border: #25322d;
-  --border-strong: #3d4f47;
-  --fg: #e5ece7;
-  --fg-muted: #a8b8af;
-  --fg-subtle: #8a9b91;
-  --accent: #7dbad3;
+  --bg: #182128;
+  --surface: #202c34;
+  --surface-muted: #26343d;
+  --surface-raised: #30404a;
+  --border: #384953;
+  --border-strong: #657983;
+  --fg: #eff2ee;
+  --fg-muted: #ccd6d7;
+  --fg-subtle: #afbec1;
+  --accent: #98d2e9;
   --accent-hover: #a2cfe1;
   --accent-fg: #06202b;
   --accent-soft: #14303b;
-  --focus: #7dbad3;
+  --focus: #98d2e9;
 
-  --highlight: #7dbad3;
+  --highlight: #98d2e9;
 
-  --button-primary: #e5ece7;
+  --button-primary: #eff2ee;
   --button-primary-hover: #cdd8d1;
-  --button-primary-fg: #0e1513;
+  --button-primary-fg: #182128;
   --button-primary-edge: transparent;
-  --button-primary-ring: #7dbad3;
+  --button-primary-ring: #98d2e9;
 
   --danger: #f2837b;
   --danger-soft: #38191a;
@@ -219,12 +221,13 @@
   --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);
   --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55);
 
-  --map-ground: #111a17;
-  --map-contour: #283730;
-  --map-contour-index: #44574d;
-  --map-profile: #1b2722;
+  --map-ground: #1b2a31;
+  --map-contour: #35484e;
+  --map-contour-index: #52696e;
+  --map-profile: #293d43;
   --map-water: #17303a;
   --map-water-edge: #3b6878;
   --map-trail: #e0896b;
-  --map-paper: #111a17;
+  --map-paper: #1b2a31;
+  --terrain-filter: brightness(.69) saturate(.62);
 }

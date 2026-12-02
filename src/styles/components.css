@@ -269,10 +269,7 @@
 }
 .cascades__view, .fullmap .view { position: relative; aspect-ratio: var(--aspect, 2); container-type: inline-size; }  /* leader lines measure in cqw */
 .cascades__image, .cascades__image .ui-figure__image { display: block; width: 100%; height: auto; margin: 0; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .cascades__image .ui-figure__image { filter: brightness(0.8) saturate(0.9); }
-}
-:root[data-theme="dark"] .cascades__image .ui-figure__image { filter: brightness(0.8) saturate(0.9); }
+.cascades__image .ui-figure__image, .ui-flight__canvas canvas { filter: var(--terrain-filter); }
 
 /* What floats: the masthead and breadcrumb bottom left, over the water on the overview;
    the site's links top right; the credit bottom right. Type gets a halo in the page
@@ -299,10 +296,6 @@
   .fullmap__masthead { left: var(--space-4); right: var(--space-4); bottom: var(--space-7); }
   .fullmap__credit { left: var(--space-4); text-align: left; }
 }
-/* On a phone the credit runs to three lines: the masthead stands clear above it. */
-@media (max-width: 640px) {
-  .fullmap__masthead { bottom: calc(var(--space-7) + 1.5rem); }
-}
 @media (max-width: 640px) {
   .fullmap__nav { top: calc(var(--space-4) + 2.75rem); left: var(--space-4); right: var(--space-4); gap: var(--space-3); justify-content: flex-start; }
   .fullmap__modes { left: var(--space-4); }
@@ -311,6 +304,45 @@
   .fullmap__standfirst { font-size: var(--text-sm); }
 }
 
+/* Give small type a steady reading surface over snow, forest and imagery. */
+.fullmap__masthead, .fullmap__nav, .fullmap__credit {
+  background: var(--surface);
+  color: var(--fg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  text-shadow: none;
+  width: fit-content;
+  max-width: calc(100% - var(--space-6));
+}
+.fullmap__masthead {
+  padding: var(--space-2) var(--space-3);
+  gap: var(--space-1);
+  max-width: min(32rem, calc(100% - var(--space-6)));
+}
+.fullmap__standfirst { font-family: var(--font-sans); color: var(--fg-muted); }
+.fullmap__crumbs { margin: 0; gap: var(--space-1); }
+.fullmap__crumbs a { text-decoration: underline; }
+.fullmap__nav { padding-inline: var(--space-3); }
+.fullmap__credit {
+  padding: var(--space-1) var(--space-2);
+  font: var(--text-xs)/var(--leading-snug) var(--font-sans);
+}
+@media (max-width: 900px) {
+  .fullmap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
+  }
+  .fullmap__masthead, .fullmap__credit { position: relative; inset: auto; }
+  .fullmap__masthead { max-width: 100%; }
+  .fullmap__headline { font-size: var(--text-lg); }
+  .fullmap__masthead:has(.fullmap__crumbs) .fullmap__standfirst { display: none; }
+  .fullmap__credit { max-width: 100%; }
+}
 /* MapPanel: what a pin opens. A sheet of paper over the map, against the right edge on
    a wide screen and rising from the bottom on a phone; the map stays in view beside or
    above it. Back closes it (it is a history entry), as do Escape and its own button. */
@@ -386,4 +418,17 @@
     background: var(--fg-subtle);
   }
   .map-panel--lowered #map-sheet-content { display: none; }
+}
+
+@media (min-width: 901px) {
+  .fullmap__credit { max-width: min(36rem, 40vw); }
+}
+@media (max-width: 640px) {
+  .fullmap__masthead {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: baseline;
+    column-gap: var(--space-2);
+  }
+  .fullmap__standfirst, .fullmap__crumbs { grid-column: 1 / -1; }
 }
