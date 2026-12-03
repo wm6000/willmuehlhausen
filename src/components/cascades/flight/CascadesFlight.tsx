@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
-import { Box, ButtonLink, FlightLabel, FlightLogo, FlightMap, FlightPin, Link, Row, Segmented, Stack, Text } from "@/ui";
+import { MapFooter, Box, ButtonLink, FlightLabel, FlightLogo, FlightMap, FlightPin, Link, Row, Segmented, Stack, Text } from "@/ui";
 import type { FlightArea, FlightMarker, FlightPadding } from "@/ui";
 import { REGIONS, mountainPath, regionPath } from "@/data/cascades";
 import type { Region, RegionKey } from "@/data/cascades";
@@ -316,25 +316,30 @@ export function CascadesFlight({ at, peak, featured, summitNames, children }: Ca
         />
       </Row>
 
-      <Stack gap={2} className="fullmap__masthead">
-        {children}
-        {/* A trail of one ("Cascades") says nothing; it appears once there is a way back. */}
-        {crumbs.length < 2 ? null : (
-          <Row gap={2} wrap as="nav" ariaLabel="Where you are on the map" className="fullmap__crumbs">
-            {crumbs.map((c, i) =>
-              i === last || c.to === undefined ? (
-                <Text key={c.label} inline size="sm" mono>
-                  {c.label}
-                </Text>
-              ) : (
-                <Link key={c.label} to={c.to} variant="quiet">
-                  {c.label}
-                </Link>
-              ),
-            )}
-          </Row>
-        )}
-      </Stack>
+      <MapFooter>
+        <Stack gap={2} className="fullmap__masthead">
+          {children}
+          {/* A trail of one ("Cascades") says nothing; it appears once there is a way back. */}
+          {crumbs.length < 2 ? null : (
+            <Row gap={2} wrap as="nav" ariaLabel="Where you are on the map" className="fullmap__crumbs">
+              {crumbs.map((c, i) =>
+                i === last || c.to === undefined ? (
+                  <Text key={c.label} inline size="sm" mono>
+                    {c.label}
+                  </Text>
+                ) : (
+                  <Link key={c.label} to={c.to} variant="quiet">
+                    {c.label}
+                  </Link>
+                ),
+              )}
+            </Row>
+          )}
+        </Stack>
+        <Text size="xs" tone="subtle" className="fullmap__credit">
+          {CREDIT}
+        </Text>
+      </MapFooter>
 
       <Row gap={4} wrap as="nav" ariaLabel="Site" className="fullmap__nav">
         <Link to="/work" variant="quiet">
@@ -352,9 +357,7 @@ export function CascadesFlight({ at, peak, featured, summitNames, children }: Ca
         <ThemeToggle />
       </Row>
 
-      <Text size="xs" tone="subtle" className="fullmap__credit">
-        {CREDIT}
-      </Text>
+
 
       {open === undefined ? null : <MapPanel key={search.get("open")} item={open} onClose={closePanel} />}
     </Box>
