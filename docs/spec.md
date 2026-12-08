@@ -78,10 +78,12 @@ built").
    (Three Fingers is the only one so far).
 
 **A pin can fly to its mountain.** A pinned mountain with a view of its own
-(`MOUNTAIN_VIEWS` in `src/data/cascades/flight.ts`, framed by Will in Google Earth) flies
-the camera there and opens its panel in one step, at `/cascades/<region>/<mountain>`, with
-the peak centred in what the panel leaves (left of it on a wide screen, above the sheet on
-a phone). Back, Escape or the panel's own button closes the panel and flies back out to
+(`MOUNTAIN_VIEWS` in `src/data/cascades/flight.ts`) flies the camera there and opens its
+panel in one step, at `/cascades/<region>/<mountain>`. These views aren't framed by hand:
+each centres the summit at one distance and tilt, and only the heading differs. The centre
+is the middle of what is left clear, measured from the panel itself (beside it on a wide
+screen; between the links and the sheet on a phone, following the sheet when it is
+lowered). Back, Escape or the panel's own button closes the panel and flies back out to
 the region. Every pin has one except Three Fingers, which is a level of its own. On a mountain's view
 the pin's name sits in a solid box so it reads over aerial imagery, and pins are never
 faded when terrain covers them. About me, Contact and Résumé are short sheets

@@ -1,4 +1,5 @@
 import { MapSheet, Button, Figure, Heading, Link, Row, Stack, Text } from "@/ui";
+import type { MapSheetProps } from "@/ui";
 import { isVisible } from "@/data/projects";
 import type { Project } from "@/data/projects";
 import type { Role } from "@/data/work";
@@ -25,6 +26,7 @@ export type PanelItem =
 export type MapPanelProps = {
   item: PanelItem;
   onClose: () => void;
+  onCover?: MapSheetProps["onCover"];
 };
 
 type Fact = { label: string; value: string };
@@ -44,9 +46,9 @@ function Facts({ facts }: { facts: readonly Fact[] }) {
   );
 }
 
-export function MapPanel({ item, onClose }: MapPanelProps) {
+export function MapPanel({ item, onClose, onCover }: MapPanelProps) {
   return (
-    <MapSheet>
+    <MapSheet onCover={onCover}>
       <Stack gap={5} className="map-panel__body">
         <Button variant="ghost" onClick={onClose} className="map-panel__back">
           ← Back to map

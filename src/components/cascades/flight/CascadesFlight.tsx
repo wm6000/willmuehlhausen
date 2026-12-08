@@ -1,9 +1,9 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
 import { MapFooter, Box, ButtonLink, FlightLabel, FlightLogo, FlightMap, FlightPin, Link, Row, Segmented, Stack, Text } from "@/ui";
-import type { FlightArea, FlightMarker, FlightPadding } from "@/ui";
+import type { FlightArea, FlightMarker, FlightPadding, SheetCover } from "@/ui";
 import { REGIONS, mountainPath, regionPath } from "@/data/cascades";
 import type { Region, RegionKey } from "@/data/cascades";
 import { MOUNTAIN_VIEWS, PEAKS, REGION_LABELS, STOPS, SUMMITS, areaRing } from "@/data/cascades/flight";
@@ -15,14 +15,13 @@ import { MapPanel } from "@/components/cascades/MapPanel";
 import { panelItem, pinFor } from "@/components/cascades/CascadesMap";
 import type { SummitStop } from "@/components/cascades/ThreeFingers";
 import { FLIGHT_STYLE } from "@/components/cascades/flight/style";
-import { useWindowSize } from "@/components/cascades/spread";
 
 /**
  * The home page's map: the Washington Cascades in live 3D, full screen, on set camera
  * paths. The reader can't steer it. Clicking a region (its outline or its name) flies the
  * camera in. A region's pin opens its work in the panel; if its mountain has a view of its
- * own (MOUNTAIN_VIEWS, framed in Google Earth) the camera flies there too, keeping the
- * peak clear of the panel; Three Fingers flies on to the featured projects. The Back button (top left, beside the mode switch), Escape,
+ * own (MOUNTAIN_VIEWS) the camera flies there too, centring the summit in what the panel
+ * leaves clear; Three Fingers flies on to the featured projects. The Back button (top left, beside the mode switch), Escape,
  * Backspace, the breadcrumb or the browser's Back all fly back out a level. Each stop has its own URL
  * (/, /cascades/<region>, /cascades/<region>/<mountain>), the mode rides along as
  * ?mode=personal and an open panel as ?open=, so links and Back work.
@@ -105,7 +104,12 @@ export function CascadesFlight({ at, peak, featured, summitNames, children }: Ca
   const navigate = useNavigate();
   const [search, setSearch] = useSearchParams();
   const personal = search.get("mode") === "personal";
-  const win = useWindowSize();
+  // What the open panel covers, and on a phone the links across the top, as measured.
+  const [cover, setCover] = useState<FlightPadding>();
+  const onCover = useCallback((sheet: SheetCover) => {
+    const top = sheet.bottom > 0 ? Math.round(document.querySelector(".fullmap__nav")?.getBoundingClientRect().bottom ?? 0) : 0;
+    setCover({ ...sheet, top });
+  }, []);
   const region = REGIONS.find((r) => r.key === at);
   const peakView = peak === undefined ? undefined : MOUNTAIN_VIEWS[peak];
   const here = region !== undefined && peak !== undefined ? peakPath(region, peak) : pathOf(at);
@@ -276,16 +280,9 @@ export function CascadesFlight({ at, peak, featured, summitNames, children }: Ca
   }
   const last = crumbs.length - 1;
 
-  // On a mountain's own view with its panel open, the camera centres the peak in the part
-  // of the screen the panel leaves: left of it on a wide screen, above the sheet on a phone
-  // (the same breakpoints as .map-panel in components.css).
-  const sheet = win.width <= 640 || win.width / win.height <= 0.8;
-  const padding: FlightPadding | undefined =
-    peakView === undefined || open === undefined
-      ? undefined
-      : sheet
-        ? { bottom: Math.round(win.height * 0.42) }
-        : { right: Math.min(416, Math.round(win.width * 0.92)) };
+  // On a mountain's own view with its panel open, the camera centres the summit in the
+  // part of the screen left clear: beside the panel, or between the links and the sheet.
+  const padding = peakView === undefined || open === undefined ? undefined : cover;
 
   return (
     <Box className={open === undefined ? "fullmap" : "fullmap fullmap--panel"}>
@@ -359,7 +356,7 @@ export function CascadesFlight({ at, peak, featured, summitNames, children }: Ca
 
 
 
-      {open === undefined ? null : <MapPanel key={search.get("open")} item={open} onClose={closePanel} />}
+      {open === undefined ? null : <MapPanel key={search.get("open")} item={open} onClose={closePanel} onCover={onCover} />}
     </Box>
   );
 }

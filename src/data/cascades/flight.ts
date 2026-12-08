@@ -14,8 +14,9 @@ import type { RegionKey } from "@/data/cascades";
  * which keeps both ends in frame at a 60 degree tilt. Three Fingers is the old still's
  * camera, close in from the west.
  *
- * A pinned mountain can have a view of its own (MOUNTAIN_VIEWS), framed by Will in Google
- * Earth: clicking its pin flies there and opens the work in the panel.
+ * A pinned mountain can have a view of its own (MOUNTAIN_VIEWS): clicking its pin flies
+ * there and opens the work in the panel. Those aren't framed by hand. Every one centres the
+ * summit at the same distance and tilt; only the side it is seen from differs.
  */
 
 export type Camera = {
@@ -47,31 +48,32 @@ export const STOPS: Readonly<Record<StopKey, Camera>> = {
   "three-fingers": { center: [-121.68738, 48.17135], range: 2900, heading: 80, tilt: 78 },
 };
 
-/** Peaks, by the labels the regions' mountains use: [longitude, latitude], from OpenStreetMap. */
+/** Peaks, by the labels the regions' mountains use: [longitude, latitude], from OpenStreetMap; the pinned
+ * ones moved onto the highest point of the map's own terrain, so a view centres the top. */
 export const PEAKS: Readonly<Record<string, readonly [number, number]>> = {
-  "Mount Rainier": [-121.76, 46.853],
+  "Mount Rainier": [-121.76049, 46.85288],
   "Mount Adams": [-121.49, 46.202],
-  "Mount St. Helens": [-122.195, 46.191],
+  "Mount St. Helens": [-122.19573, 46.19139],
   "Mount Stuart": [-120.902, 47.4751],
-  "Dragontail Peak": [-120.8329, 47.479],
+  "Dragontail Peak": [-120.833, 47.47902],
   "Mount David": [-120.9898, 47.9629],
-  "Glacier Peak": [-121.114, 48.112],
+  "Glacier Peak": [-121.11307, 48.11199],
   "Mount Baker": [-121.813, 48.777],
   "Three Fingers": [-121.688, 48.17],
   "Mount Pilchuck": [-121.7977, 48.0579],
-  "Eldorado Peak": [-121.1344, 48.5375],
-  "Slate Peak": [-120.6805, 48.7416],
-  "Silver Star Mountain": [-120.5845, 48.5479],
+  "Eldorado Peak": [-121.13435, 48.53744],
+  "Slate Peak": [-120.68022, 48.7415],
+  "Silver Star Mountain": [-120.58521, 48.54789],
   "Lookout Mountain": [-120.1867, 48.3135],
-  "Mount Pugh": [-121.3744, 48.1432],
+  "Mount Pugh": [-121.37442, 48.14315],
   "Mount Howard": [-120.9545, 47.8145],
   "High Rock": [-121.9014, 46.6844],
-  "Pinnacle Peak": [-121.7326, 46.7579],
-  "Rock Mountain": [-120.9745, 47.7998],
-  "Buck Mountain": [-120.9122, 48.0936],
+  "Pinnacle Peak": [-121.73259, 46.75789],
+  "Rock Mountain": [-120.97454, 47.79975],
+  "Buck Mountain": [-120.91231, 48.09365],
   "Black Peak": [-120.8152, 48.5237],
   "Liberty Bell Mountain": [-120.6583, 48.5155],
-  "Ruby Mountain": [-121.0429, 48.6945],
+  "Ruby Mountain": [-121.04286, 48.69439],
 };
 
 export type MountainView = {
@@ -80,61 +82,35 @@ export type MountainView = {
   camera: Camera;
 };
 
+/** Metres from the camera to the summit, and degrees from straight down, on every mountain's view. */
+const PEAK_RANGE = 5000;
+const PEAK_TILT = 65;
+
+/** A mountain's own view: its summit dead centre, seen looking toward `heading`. */
+function summitView(label: string, slug: string, heading: number): [string, MountainView] {
+  const center = PEAKS[label];
+  if (center === undefined) throw new Error(`No coordinates for ${label}`);
+  return [label, { slug, camera: { center, range: PEAK_RANGE, heading, tilt: PEAK_TILT } }];
+}
+
 /**
- * Mountains with a view of their own, by the labels the regions' mountains use. Each
- * camera is read off a Google Earth link Will framed (2026-12-01); a negative heading is
- * written as its compass bearing.
+ * Mountains with a view of their own, by the labels the regions' mountains use. The
+ * heading is the one thing chosen per mountain: the side Will likes to see it from.
  */
-export const MOUNTAIN_VIEWS: Readonly<Record<string, MountainView>> = {
-  "Mount Rainier": {
-    slug: "mount-rainier",
-    camera: { center: [-121.76488477, 46.85244841], range: 5557, heading: 75.79, tilt: 56.4 },
-  },
-  "Pinnacle Peak": {
-    slug: "pinnacle-peak",
-    camera: { center: [-121.73250103, 46.75726522], range: 2774, heading: 356.59, tilt: 80.11 },
-  },
-  "Mount St. Helens": {
-    slug: "mount-st-helens",
-    camera: { center: [-122.19710965, 46.18813205], range: 10210, heading: 37.36, tilt: 60.0 },
-  },
-  "Dragontail Peak": {
-    slug: "dragontail-peak",
-    camera: { center: [-120.82973464, 47.46618094], range: 9882, heading: 353.42, tilt: 62.56 },
-  },
-  "Buck Mountain": {
-    slug: "buck-mountain",
-    camera: { center: [-120.90919673, 48.09341464], range: 5931, heading: 291.59, tilt: 60.12 },
-  },
-  "Mount Pugh": {
-    slug: "mount-pugh",
-    camera: { center: [-121.37321339, 48.14351534], range: 3493, heading: 286.73, tilt: 78.3 },
-  },
-  "Glacier Peak": {
-    slug: "glacier-peak",
-    camera: { center: [-121.11891976, 48.1111523], range: 6869, heading: 78.11, tilt: 54.75 },
-  },
-  "Eldorado Peak": {
-    slug: "eldorado-peak",
-    camera: { center: [-121.14076902, 48.53860352], range: 5941, heading: 101.23, tilt: 65.2 },
-  },
-  "Slate Peak": {
-    slug: "slate-peak",
-    camera: { center: [-120.68149456, 48.73636913], range: 3874, heading: 14.82, tilt: 68.28 },
-  },
-  "Ruby Mountain": {
-    slug: "ruby-mountain",
-    camera: { center: [-121.04508914, 48.69187873], range: 3975, heading: 2.77, tilt: 74.51 },
-  },
-  "Silver Star Mountain": {
-    slug: "silver-star-mountain",
-    camera: { center: [-120.58635992, 48.54962634], range: 3380, heading: 241.95, tilt: 62.67 },
-  },
-  "Rock Mountain": {
-    slug: "rock-mountain",
-    camera: { center: [-120.97455503, 47.79834187], range: 3464, heading: 356.23, tilt: 73.66 },
-  },
-};
+export const MOUNTAIN_VIEWS: Readonly<Record<string, MountainView>> = Object.fromEntries([
+  summitView("Mount Rainier", "mount-rainier", 76),
+  summitView("Pinnacle Peak", "pinnacle-peak", 357),
+  summitView("Mount St. Helens", "mount-st-helens", 37),
+  summitView("Dragontail Peak", "dragontail-peak", 353),
+  summitView("Buck Mountain", "buck-mountain", 292),
+  summitView("Mount Pugh", "mount-pugh", 287),
+  summitView("Glacier Peak", "glacier-peak", 78),
+  summitView("Eldorado Peak", "eldorado-peak", 101),
+  summitView("Slate Peak", "slate-peak", 15),
+  summitView("Ruby Mountain", "ruby-mountain", 3),
+  summitView("Silver Star Mountain", "silver-star-mountain", 242),
+  summitView("Rock Mountain", "rock-mountain", 356),
+]);
 
 /** Three Fingers' three summits, south to north (from USGS lidar); the south one has the lookout. */
 export const SUMMITS: readonly (readonly [number, number])[] = [
