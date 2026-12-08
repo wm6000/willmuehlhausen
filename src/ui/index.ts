@@ -28,6 +28,7 @@ export type { SectionProps } from "@/ui/box/Section";
 
 export { MapFooter } from "@/ui/controls/MapFooter";
 export { MapSheet } from "@/ui/controls/MapSheet";
+export type { MapSheetProps, SheetCover } from "./controls/MapSheet";
 export { Button } from "@/ui/controls/Button";
 export type { ButtonProps, ButtonSize, ButtonVariant } from "@/ui/controls/Button";
 export { ButtonLink } from "@/ui/controls/ButtonLink";

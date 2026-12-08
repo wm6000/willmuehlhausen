@@ -52,7 +52,7 @@ export type FlightArea = {
 };
 
 /** Screen space a panel covers, in px: the camera centres its point in what is left. */
-export type FlightPadding = { right?: number; bottom?: number };
+export type FlightPadding = { top?: number; right?: number; bottom?: number };
 
 export type FlightMapProps = {
   style: StyleSpecification;
@@ -113,6 +113,7 @@ function areaData(areas: readonly FlightArea[]): GeoJSON.FeatureCollection {
 }
 
 export function FlightMap({ style, camera, padding, markers, areas = NO_AREAS, onArea, exaggeration = 1.5, className }: FlightMapProps) {
+  const padTop = padding?.top ?? 0;
   const padRight = padding?.right ?? 0;
   const padBottom = padding?.bottom ?? 0;
   const container = useRef<HTMLDivElement>(null);
@@ -231,18 +232,19 @@ export function FlightMap({ style, camera, padding, markers, areas = NO_AREAS, o
   }, [map, ready, areas]);
 
   // Fly to each new camera, or to the same one when a panel opens or closes over it; cut
-  // there under reduced motion.
+  // there under reduced motion. Until the style is in, set it outright, and again once it
+  // is: adding the terrain drops a move in progress, which lost a shared link's padding.
   useEffect(() => {
     if (map === null) return;
     const box = map.getContainer();
     const target = {
       ...view(camera, box.clientWidth, box.clientHeight),
-      padding: { top: 0, left: 0, right: padRight, bottom: padBottom },
+      padding: { top: padTop, left: 0, right: padRight, bottom: padBottom },
     };
-    if (reducedMotion()) map.jumpTo(target);
+    if (!ready || reducedMotion()) map.jumpTo(target);
     // Quick: a flight should feel like a cut that moves, under a second.
     else map.flyTo({ ...target, duration: 900, curve: 1.5, essential: true });
-  }, [map, camera, padRight, padBottom]);
+  }, [map, ready, camera, padTop, padRight, padBottom]);
 
   // Which way each marker's content reads from its spot: toward the middle of the screen,
   // so a name beside a mark near the right edge runs left rather than off the screen. Set

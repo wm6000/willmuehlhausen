@@ -1,9 +1,31 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode, TouchEvent } from "react";
 
-export function MapSheet({ children }: { children: ReactNode }) {
+/** How much of the window the sheet covers, in px: its width at the side, or its height at the bottom. */
+export type SheetCover = { right: number; bottom: number };
+
+export type MapSheetProps = {
+  children: ReactNode;
+  /** Told the sheet's cover when it opens and whenever its size changes. */
+  onCover?: ((cover: SheetCover) => void) | undefined;
+};
+
+export function MapSheet({ children, onCover }: MapSheetProps) {
   const [lowered, setLowered] = useState(false);
+  const sheet = useRef<HTMLElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const element = sheet.current;
+    if (element === null || onCover === undefined) return;
+    // Layout sizes, which the slide-in animation doesn't disturb.
+    const observer = new ResizeObserver(() => {
+      const across = element.offsetWidth >= window.innerWidth - 1;
+      onCover(across ? { right: 0, bottom: element.offsetHeight } : { right: element.offsetWidth, bottom: 0 });
+    });
+    observer.observe(element, { box: "border-box" });
+    return () => observer.disconnect();
+  }, [onCover]);
 
   function begin(event: TouchEvent<HTMLElement>) {
     const touch = event.touches[0];
@@ -30,7 +52,7 @@ export function MapSheet({ children }: { children: ReactNode }) {
   }
 
   return (
-    <section className={lowered ? "map-panel map-panel--lowered" : "map-panel"}
+    <section ref={sheet} className={lowered ? "map-panel map-panel--lowered" : "map-panel"}
       aria-label="Map details" onTouchStart={begin} onTouchEnd={finish}
       onTouchCancel={() => { start.current = null; }}>
       <button type="button" className="map-panel__handle" aria-expanded={!lowered}
