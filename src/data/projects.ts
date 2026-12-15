@@ -101,6 +101,23 @@ export const PROJECTS: readonly Project[] = [
     },
   },
   {
+    slug: "recadvisor-2",
+    title: "RecAdvisor Blog 2",
+    date: "2026-12-01",
+    blurb:
+      "The rules came out: the model now plans with lookups into your own data, builds strength workouts for the day, and keeps its reading of your body apart from what you said.",
+    tags: ["platform", "llm"],
+    kind: "Product",
+    logo: "/logos/recadvisor.svg",
+    cover: {
+      kind: "plate",
+      lines: ["Plans from lookups, not rules", "34k to 12k input tokens", "Workouts built per day"],
+    },
+    // Drafted by the portfolio update run from the merged pull requests; my part is still
+    // to be written, so it stays out of the production build.
+    draft: true,
+  },
+  {
     slug: "disaster-response-pipeline",
     title: "Disaster Response Pipeline",
     date: "2023-05-14",
